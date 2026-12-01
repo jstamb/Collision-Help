@@ -1035,6 +1035,16 @@
             "title": "¿Qué es el Valor Disminuido?",
             "description": "Reclamando compensación por el valor de reventa reducido de tu auto.",
             "readingTime": "7 min de lectura"
+          },
+          "collisionVsComprehensive": {
+            "title": "Cobertura de colisión y cobertura amplia",
+            "description": "La colisión paga daños por un choque. La cobertura amplia paga robo, clima, animales y vandalismo. Vea cuál reclamación abrir.",
+            "readingTime": "8 min de lectura"
+          },
+          "medicalPaymentsMedpay": {
+            "title": "Qué es la cobertura de pagos médicos (MedPay)",
+            "description": "MedPay puede pagar facturas médicas suyas y de sus pasajeros aunque usted tenga la culpa. Vea límites y en qué se diferencia del PIP.",
+            "readingTime": "8 min de lectura"
           }
         },
         "faqs": {
@@ -1721,6 +1731,95 @@
           "faq4A": "En estados de comparativa pura, puedes recuperar daños menos tu porcentaje de culpa (incluso al 99% de culpa). En estados de comparativa modificada, no puedes recuperar si tienes más del 50% (o 51%) de culpa. Algunos estados aún usan negligencia contributiva donde cualquier culpa impide la recuperación.",
           "faq5Q": "¿Cuál es el plazo de prescripción para accidentes de auto?",
           "faq5A": "La mayoría de los estados permiten 2-3 años para presentar una demanda después de un accidente de auto. Algunos estados tienen plazos más cortos (1 año en Kentucky y Luisiana). Los reclamos contra entidades gubernamentales a menudo tienen requisitos de notificación mucho más cortos (a veces 30-180 días)."
+        }
+      },
+      "defectiveSafetyEquipment": {
+        "title": "Guía de equipos de seguridad defectuosos",
+        "shortTitle": "Equipo defectuoso",
+        "description": "Si el cinturón falla o la bolsa de aire no se abre, puede haber una reclamación de responsabilidad del producto contra el fabricante. Conozca sus opciones.",
+        "articles": {
+          "seatBeltFailureLawsuit": {
+            "title": "Demandas por falla del cinturón de seguridad: guía completa",
+            "description": "Cómo reclamar cuando el cinturón falla, no se bloquea o no lo protege en un choque.",
+            "readingTime": "10 min de lectura"
+          },
+          "airbagDidntDeployCanYouSue": {
+            "title": "¿Puede demandar si la bolsa de aire no se abrió?",
+            "description": "Sus opciones legales cuando la bolsa de aire no se abre en un accidente.",
+            "readingTime": "9 min de lectura"
+          },
+          "sueCarManufacturerDefectiveSafetyEquipment": {
+            "title": "Demandar al fabricante por equipo de seguridad defectuoso",
+            "description": "Cómo exigir cuentas al fabricante por cinturones y bolsas de aire peligrosos.",
+            "readingTime": "11 min de lectura"
+          },
+          "seatBeltFailureSettlementAmounts": {
+            "title": "Montos de acuerdos por falla del cinturón",
+            "description": "Acuerdos y veredictos comunes en demandas por cinturones defectuosos.",
+            "readingTime": "8 min de lectura"
+          },
+          "airbagFailureLawsuitSettlements": {
+            "title": "Acuerdos en demandas por falla de la bolsa de aire",
+            "description": "Qué compensación se discute cuando la bolsa no se abre o funciona mal.",
+            "readingTime": "8 min de lectura"
+          },
+          "typesOfSeatBeltDefects": {
+            "title": "Tipos de defectos del cinturón de seguridad",
+            "description": "Fallas comunes: retractor, seguro, rotura de la cinta y otras.",
+            "readingTime": "9 min de lectura"
+          },
+          "preserveEvidenceEquipmentFailure": {
+            "title": "Cómo conservar la evidencia después de una falla del equipo",
+            "description": "Pasos críticos para documentar fallas del cinturón o de la bolsa de aire.",
+            "readingTime": "7 min de lectura"
+          },
+          "productLiabilityVsCarAccidentClaims": {
+            "title": "Responsabilidad del producto y reclamaciones por accidente",
+            "description": "La diferencia entre demandar al otro conductor y demandar al fabricante.",
+            "readingTime": "8 min de lectura"
+          },
+          "seatBeltRetractorFailure": {
+            "title": "Demandas por falla del retractor del cinturón",
+            "description": "Cuando el retractor no se bloquea en el impacto.",
+            "readingTime": "7 min de lectura"
+          },
+          "airbagSensorFailure": {
+            "title": "Falla del sensor de la bolsa de aire: ¿quién responde?",
+            "description": "Cuando un sensor defectuoso impide que la bolsa se abra o la abre mal.",
+            "readingTime": "7 min de lectura"
+          },
+          "takataAirbagRecallLawsuits": {
+            "title": "Demandas por el retiro de bolsas de aire Takata",
+            "description": "Sus derechos si un inflador Takata lo lesionó.",
+            "readingTime": "8 min de lectura"
+          },
+          "whoCanBeSuedDefectiveEquipment": {
+            "title": "¿A quién se puede demandar por equipo de seguridad defectuoso?",
+            "description": "Partes que pueden responder: fabricante, concesionario y taller.",
+            "readingTime": "7 min de lectura"
+          },
+          "rearEndCollisionSeatBeltFailure": {
+            "title": "Fallas del cinturón en choques por alcance",
+            "description": "Qué cambia cuando el cinturón falla en un choque por atrás.",
+            "readingTime": "8 min de lectura"
+          },
+          "airbagInjuriesExcessiveDeployment": {
+            "title": "Lesiones por una bolsa de aire que se abre con demasiada fuerza",
+            "description": "Cuando la bolsa se abre con tanta fuerza que causa la lesión.",
+            "readingTime": "7 min de lectura"
+          }
+        },
+        "faqs": {
+          "faq1Q": "¿Puedo demandar si el cinturón falló en un accidente?",
+          "faq1A": "Sí. Si el cinturón falló, no se bloqueó o se rompió, puede haber una reclamación de responsabilidad del producto contra el fabricante del cinturón o del vehículo. Esa reclamación es distinta de la reclamación contra el conductor culpable.",
+          "faq2Q": "¿Cuál es el acuerdo promedio si la bolsa de aire no se abre?",
+          "faq2A": "Los acuerdos por falla de la bolsa de aire suelen ir de $100,000 a más de $1 millón, según la gravedad. Casos de muerte, parálisis o lesión cerebral a menudo superan el millón. Cada caso es distinto.",
+          "faq3Q": "¿Quién responde si el cinturón falla?",
+          "faq3A": "Pueden responder el fabricante del vehículo, el fabricante del cinturón, los proveedores de piezas y, a veces, el concesionario o el taller si instalaron o repararon mal el cinturón.",
+          "faq4Q": "¿Cómo pruebo que el cinturón era defectuoso?",
+          "faq4A": "Conserve el vehículo y el cinturón. Un perito revisa fallas del retractor, del seguro o de la cinta. Los registros médicos que muestran lesiones mayores por la falla también importan.",
+          "faq5Q": "¿Qué debo hacer si la bolsa de aire no se abrió?",
+          "faq5A": "No deje que destruyan el vehículo. Tome fotos. Busque atención médica de inmediato. Contacte a un abogado de responsabilidad del producto que pueda pedir una inspección del sistema antes de que se pierda la evidencia."
         }
       }
     }

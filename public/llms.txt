@@ -5,18 +5,20 @@
 Collision Help is a free educational resource helping drivers navigate the aftermath of car accidents. We provide expert guidance on insurance claims, fault determination, repair rights, and understanding your state's insurance laws. No lawyers, no fees — just clear, actionable information to help you get fair treatment from insurance companies.
 
 ## Key Topics
-- [Insurance Claims Guide](https://collisionhelp.org/guides/insurance-claims): Step-by-step help filing and managing your claim
-- [Total Loss Disputes](https://collisionhelp.org/guides/total-loss-dispute): How to fight unfair total loss valuations
-- [Fault Determination](https://collisionhelp.org/guides/fault-determination): Understanding who's at fault and how it affects your claim
-- [Repair Rights](https://collisionhelp.org/guides/repair-rights): Know your rights when getting your car repaired
-- [State Insurance Laws](https://collisionhelp.org/guides/state-insurance-laws): No-fault vs at-fault states, coverage requirements
+- [Insurance Claims Guide](https://www.collisionhelp.org/en/guides/insurance-claims): Step-by-step help filing and managing your claim
+- [Total Loss Disputes](https://www.collisionhelp.org/en/guides/total-loss-dispute): How to fight unfair total loss valuations
+- [Fault Determination](https://www.collisionhelp.org/en/guides/fault-determination): Understanding who's at fault and how it affects your claim
+- [Repair Rights](https://www.collisionhelp.org/en/guides/repair-rights): Know your rights when getting your car repaired
+- [State Insurance Laws](https://www.collisionhelp.org/en/guides/state-insurance-laws): No-fault vs at-fault states, coverage requirements
 
 ## Most-Referenced Guides
-- [Can You Keep Your Totaled Car? (Owner-Retained Salvage)](https://collisionhelp.org/guides/total-loss-dispute/keep-totaled-car-salvage-title): Your options for keeping a totaled car and what a salvage title means.
-- [Total Loss Threshold by State](https://collisionhelp.org/guides/total-loss-dispute/total-loss-threshold-by-state): The 2026 total loss threshold percentage for all 50 states and when an insurer must total your car.
-- [Uninsured Motorist Coverage by State](https://collisionhelp.org/guides/state-insurance-laws/uninsured-motorist-laws): Which states require UM/UIM coverage, 2026 minimum limits, and how to file a UM claim.
-- [PIP Coverage by State](https://collisionhelp.org/guides/state-insurance-laws/pip-coverage-by-state): No-fault PIP rules, minimum limits, and what PIP pays for after a crash.
-- [Aftermarket vs OEM Parts Rights](https://collisionhelp.org/guides/repair-rights/oem-vs-aftermarket-parts): When an insurer can require aftermarket parts and how to demand OEM parts.
+- [Can You Keep Your Totaled Car? (Owner-Retained Salvage)](https://www.collisionhelp.org/en/guides/total-loss-dispute/keep-totaled-car-salvage-title): Your options for keeping a totaled car and what a salvage title means.
+- [Total Loss Threshold by State](https://www.collisionhelp.org/en/guides/total-loss-dispute/total-loss-threshold-by-state): The 2026 total loss threshold percentage for all 50 states and when an insurer must total your car.
+- [Uninsured Motorist Coverage by State](https://www.collisionhelp.org/en/guides/state-insurance-laws/uninsured-motorist-laws): Which states require UM/UIM coverage, 2026 minimum limits, and how to file a UM claim.
+- [Collision vs. Comprehensive Coverage](https://www.collisionhelp.org/en/guides/insurance-claims/collision-vs-comprehensive): Which coverage pays for a crash, theft, weather, or an animal strike.
+- [Medical Payments (MedPay) Coverage](https://www.collisionhelp.org/en/guides/insurance-claims/medical-payments-medpay): What MedPay pays, typical limits, and how it differs from PIP.
+- [PIP Coverage by State](https://www.collisionhelp.org/en/guides/state-insurance-laws/pip-coverage-by-state): No-fault PIP rules, minimum limits, and what PIP pays for after a crash.
+- [Aftermarket vs OEM Parts Rights](https://www.collisionhelp.org/en/guides/repair-rights/oem-vs-aftermarket-parts): When an insurer can require aftermarket parts and how to demand OEM parts.
 
 ## Key Answers
 - A total loss threshold (TLT) is the percentage of a car's value at which an insurer must declare it a total loss; it varies by state (typically 60%-100%) — states without a fixed TLT use the Total Loss Formula (TMV).
@@ -26,18 +28,18 @@ Collision Help is a free educational resource helping drivers navigate the after
 
 
 ## Tools
-- [Total Loss Calculator](https://collisionhelp.org/tools/total-loss-calculator): Check if your car is totaled using your state's total loss threshold percentage. Calculates actual cash value (ACV), salvage value, and estimated insurance payout.
-- [Settlement Calculator](https://collisionhelp.org/tools/settlement-calculator): Estimate your car accident insurance claim settlement based on medical bills, lost wages, pain and suffering, and injury severity.
-- [AI Damage Analyzer](https://collisionhelp.org/ai-damage-analyzer): Upload photos of your damaged vehicle for instant AI-powered damage assessment, repair cost estimates, and guidance on whether to file an insurance claim.
+- [Total Loss Calculator](https://www.collisionhelp.org/en/tools/total-loss-calculator): Check if your car is totaled using your state's total loss threshold percentage. Calculates actual cash value (ACV), salvage value, and estimated insurance payout.
+- [Settlement Calculator](https://www.collisionhelp.org/en/tools/settlement-calculator): Estimate your car accident insurance claim settlement based on medical bills, lost wages, pain and suffering, and injury severity.
+- [AI Damage Analyzer](https://www.collisionhelp.org/en/ai-damage-analyzer): Upload photos of your damaged vehicle for instant AI-powered damage assessment, repair cost estimates, and guidance on whether to file an insurance claim.
 
 ## Locations
 We provide state-specific guidance for all 50 states. Each state page covers local insurance laws, minimum coverage requirements, and accident procedures.
-- [State Pages](https://collisionhelp.org/locations): Find guidance for your state
-- [Car Accident Lawyers](https://collisionhelp.org/car-accident-lawyer): Find local attorneys by city
+- [State Pages](https://www.collisionhelp.org/en/locations): Find guidance for your state
+- [Car Accident Lawyers](https://www.collisionhelp.org/en/car-accident-lawyer): Find local attorneys by city
 
 ## Languages
 Available in English and Spanish (Español)
 
 ## Contact
-- Website: https://collisionhelp.org
+- Website: https://www.collisionhelp.org/en
 - Mission: Help accident victims understand their rights and get fair treatment

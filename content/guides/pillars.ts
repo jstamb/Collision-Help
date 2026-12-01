@@ -186,6 +186,20 @@ export const pillars: Pillar[] = [
         description: 'Claiming compensation for your car\'s reduced resale value.',
         readingTime: '7 min read',
         priority: 'P2'
+      },
+      {
+        slug: 'collision-vs-comprehensive',
+        title: 'Collision vs. Comprehensive Coverage',
+        description: 'Collision pays for crash damage. Comprehensive pays for theft, weather, animals, and vandalism. Learn which claim to open.',
+        readingTime: '8 min read',
+        priority: 'P2'
+      },
+      {
+        slug: 'medical-payments-medpay',
+        title: 'What Is Medical Payments (MedPay) Coverage?',
+        description: 'MedPay can pay your medical bills and your passengers\' bills even if the crash was your fault. See limits, gaps, and how it differs from PIP.',
+        readingTime: '8 min read',
+        priority: 'P2'
       }
     ],
     faqs: [
@@ -1356,6 +1370,19 @@ function articleSlugToKey(slug: string): string {
 // Translation function type from next-intl
 type TranslationFunction = (key: string) => string
 
+function messageOrFallback(t: TranslationFunction, key: string, fallback: string): string {
+  try {
+    const value = t(key)
+    // next-intl returns the key path when a message is missing. It does not throw.
+    if (!value || value === key || value === `guidesContent.${key}`) {
+      return fallback
+    }
+    return value
+  } catch {
+    return fallback
+  }
+}
+
 /**
  * Get a translated pillar with all its content
  * @param pillarSlug - The pillar's URL slug
@@ -1375,21 +1402,21 @@ export function getTranslatedPillar(
   try {
     return {
       ...basePillar,
-      title: t(`pillars.${pillarKey}.title`),
-      shortTitle: t(`pillars.${pillarKey}.shortTitle`),
-      description: t(`pillars.${pillarKey}.description`),
+      title: messageOrFallback(t, `pillars.${pillarKey}.title`, basePillar.title),
+      shortTitle: messageOrFallback(t, `pillars.${pillarKey}.shortTitle`, basePillar.shortTitle),
+      description: messageOrFallback(t, `pillars.${pillarKey}.description`, basePillar.description),
       articles: basePillar.articles.map(article => {
         const articleKey = articleSlugToKey(article.slug)
         return {
           ...article,
-          title: t(`pillars.${pillarKey}.articles.${articleKey}.title`),
-          description: t(`pillars.${pillarKey}.articles.${articleKey}.description`),
-          readingTime: t(`pillars.${pillarKey}.articles.${articleKey}.readingTime`),
+          title: messageOrFallback(t, `pillars.${pillarKey}.articles.${articleKey}.title`, article.title),
+          description: messageOrFallback(t, `pillars.${pillarKey}.articles.${articleKey}.description`, article.description),
+          readingTime: messageOrFallback(t, `pillars.${pillarKey}.articles.${articleKey}.readingTime`, article.readingTime),
         }
       }),
-      faqs: basePillar.faqs.map((_, index) => ({
-        question: t(`pillars.${pillarKey}.faqs.faq${index + 1}Q`),
-        answer: t(`pillars.${pillarKey}.faqs.faq${index + 1}A`),
+      faqs: basePillar.faqs.map((faq, index) => ({
+        question: messageOrFallback(t, `pillars.${pillarKey}.faqs.faq${index + 1}Q`, faq.question),
+        answer: messageOrFallback(t, `pillars.${pillarKey}.faqs.faq${index + 1}A`, faq.answer),
       })),
     }
   } catch {
@@ -1430,9 +1457,9 @@ export function getTranslatedArticle(
   try {
     return {
       ...baseArticle,
-      title: t(`pillars.${pillarKey}.articles.${articleKey}.title`),
-      description: t(`pillars.${pillarKey}.articles.${articleKey}.description`),
-      readingTime: t(`pillars.${pillarKey}.articles.${articleKey}.readingTime`),
+      title: messageOrFallback(t, `pillars.${pillarKey}.articles.${articleKey}.title`, baseArticle.title),
+      description: messageOrFallback(t, `pillars.${pillarKey}.articles.${articleKey}.description`, baseArticle.description),
+      readingTime: messageOrFallback(t, `pillars.${pillarKey}.articles.${articleKey}.readingTime`, baseArticle.readingTime),
     }
   } catch {
     // Fallback to English if translation not found
