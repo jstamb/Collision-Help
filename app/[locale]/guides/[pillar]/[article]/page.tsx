@@ -16,6 +16,14 @@ import { localeAlternates, localeUrl } from '@/lib/seo'
 
 // Cross-pillar article relationships based on topic overlap
 const crossPillarLinks: Record<string, { pillar: string; articles: string[] }[]> = {
+  'insurance-claims/collision-vs-comprehensive': [
+    { pillar: 'total-loss-dispute', articles: ['how-insurance-calculates-total-loss', 'gap-insurance-explained'] },
+    { pillar: 'state-insurance-laws', articles: ['minimum-coverage-by-state'] }
+  ],
+  'insurance-claims/medical-payments-medpay': [
+    { pillar: 'state-insurance-laws', articles: ['pip-coverage-by-state', 'uninsured-motorist-laws'] },
+    { pillar: 'accident-injuries', articles: ['seeking-medical-treatment'] }
+  ],
   // Total Loss Dispute links
   'total-loss-dispute/how-insurance-calculates-total-loss': [
     { pillar: 'insurance-claims', articles: ['filing-claim-step-by-step'] },

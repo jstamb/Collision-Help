@@ -8,22 +8,21 @@ const BASE_URL = 'https://www.collisionhelp.org'
 
 interface SitemapUrl {
   loc: string
-  lastmod: string
-  changefreq: string
-  priority: number
-  alternates: { lang: string; href: string }[]
+  changefreq?: string
+  priority?: number
+  alternates?: { hreflang: string; href: string }[]
 }
 
 function generateSitemapXml(urls: SitemapUrl[]): string {
   const urlEntries = urls.map(url => {
     const alternateLinks = url.alternates
-      .map(alt => `    <xhtml:link rel="alternate" hreflang="${alt.lang}" href="${alt.href}"/>`)
-      .join('\n')
+      ?.map(alt => `    <xhtml:link rel="alternate" hreflang="${alt.hreflang}" href="${alt.href}"/>`)
+      .join('\n') || ''
 
+    // Omit lastmod. A request-time stamp marks every URL as modified and is worse than no date.
     return `  <url>
     <loc>${url.loc}</loc>
 ${alternateLinks}
-    <lastmod>${url.lastmod}</lastmod>
     <changefreq>${url.changefreq}</changefreq>
     <priority>${url.priority}</priority>
   </url>`
@@ -38,8 +37,6 @@ ${urlEntries}
 }
 
 export async function GET() {
-  const now = new Date().toISOString()
-
   // Define static paths with their priorities and frequencies
   const staticPaths = [
     { path: '', changefreq: 'weekly', priority: 1 },
@@ -54,6 +51,7 @@ export async function GET() {
 
   // Tools pages
   const toolPaths = [
+    { path: '/tools', changefreq: 'monthly', priority: 0.7 },
     { path: '/tools/total-loss-calculator', changefreq: 'monthly', priority: 0.8 },
     { path: '/tools/settlement-calculator', changefreq: 'monthly', priority: 0.8 },
     { path: '/ai-damage-analyzer', changefreq: 'monthly', priority: 0.85 },
@@ -129,16 +127,15 @@ export async function GET() {
   const urls: SitemapUrl[] = locales.flatMap((locale) =>
     allPaths.map((pathConfig) => ({
       loc: `${BASE_URL}/${locale}${pathConfig.path}`,
-      lastmod: now,
       changefreq: pathConfig.changefreq,
       priority: pathConfig.priority,
       alternates: [
         ...locales.map((loc) => ({
-          lang: loc,
+          hreflang: loc,
           href: `${BASE_URL}/${loc}${pathConfig.path}`,
         })),
         {
-          lang: 'x-default',
+          hreflang: 'x-default',
           href: `${BASE_URL}/en${pathConfig.path}`,
         },
       ],

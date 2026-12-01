@@ -19,7 +19,7 @@ export default function Footer() {
       { name: t('guides.accidentInjuries'), href: '/guides/accident-injuries' },
     ],
     tools: [
-      { name: t('tools.aiDamageAnalyzer'), href: '/' },
+      { name: t('tools.aiDamageAnalyzer'), href: '/ai-damage-analyzer' },
       { name: t('tools.settlementCalculator'), href: '/tools/settlement-calculator' },
       { name: t('tools.totalLossCalculator'), href: '/tools/total-loss-calculator' },
     ],
