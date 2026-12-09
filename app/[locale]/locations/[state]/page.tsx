@@ -9,7 +9,7 @@ import Footer from '@/components/layout/Footer'
 import LeadForm from '@/components/LeadForm'
 import CallbackButton from '@/components/CallbackButton'
 import { Shield, MapPin, Info, Clock, Car, FileText, AlertTriangle, Scale, DollarSign, Phone, CheckCircle, ChevronRight, Building2 } from 'lucide-react'
-import { getLocale, getTranslations } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { localeAlternates, localeUrl } from '@/lib/seo'
 
 // Static Generation Params
@@ -25,12 +25,34 @@ export async function generateMetadata({ params }: { params: Promise<{ state: st
   const state = states.find((s) => s.slug === stateSlug)
   if (!state) return {}
 
+  const title = locale === 'es'
+    ? `Ayuda por Accidente de Auto en ${state.name} | Guía ${state.faultSystem === 'no-fault' ? 'Sin Culpa' : state.faultSystem === 'choice' ? 'Sistema de Elección' : 'Estado de Culpa'}`
+    : `Car Accident Help in ${state.name} | ${state.faultSystem === 'no-fault' ? 'No-Fault' : 'At-Fault'} State Guide`
+
+  const faultSystemEs = state.faultSystem === 'no-fault'
+    ? 'seguro sin culpa'
+    : state.faultSystem === 'choice'
+      ? 'sistema de elección sin culpa'
+      : 'responsabilidad por culpa'
+
+  const statuteEs = state.statuteOfLimitations.personalInjury
+    .replace(/\byears\b/gi, 'años')
+    .replace(/\byear\b/gi, 'año')
+
+  const description = locale === 'es'
+    ? `Ayuda por accidente de auto en ${state.name}. Reglas de ${faultSystemEs}, cobertura mínima (${state.minimumCoverage.formatted}), plazo legal de ${statuteEs} y umbral de pérdida total (${state.totalLossThreshold}).`
+    : state.metaDescription
+
+  const ogTitle = locale === 'es'
+    ? `Ayuda por Accidente de Auto en ${state.name} | Collision Help`
+    : `Car Accident Help in ${state.name} | Collision Help`
+
   return {
-    title: `Car Accident Help in ${state.name} | ${state.faultSystem === 'no-fault' ? 'No-Fault' : 'At-Fault'} State Guide`,
-    description: state.metaDescription,
+    title,
+    description,
     openGraph: {
-      title: `Car Accident Help in ${state.name} | Collision Help`,
-      description: state.metaDescription,
+      title: ogTitle,
+      description,
       url: localeUrl(locale, `/locations/${state.slug}`),
       type: 'website',
     },
@@ -134,11 +156,11 @@ function generateFAQs(state: StateData, t: TranslationFunction) {
   return faqs
 }
 
-export default async function StatePage({ params }: { params: Promise<{ state: string }> }) {
-  const { state: stateSlug } = await params
+export default async function StatePage({ params }: { params: Promise<{ state: string; locale: string }> }) {
+  const { state: stateSlug, locale } = await params
+  setRequestLocale(locale)
   const stateData = states.find((s) => s.slug === stateSlug)
   const t = await getTranslations('statePage')
-  const locale = await getLocale()
 
   if (!stateData) {
     notFound()

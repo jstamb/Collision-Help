@@ -7,7 +7,7 @@ import { getStateBySlug } from '@/content/locations/states'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import CallbackButton from '@/components/CallbackButton'
-import { getLocale, getTranslations } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import {
   Scale,
   MapPin,
@@ -40,17 +40,30 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const pages = getLawyerPagesForState(stateSlug)
 
   if (!stateInfo || pages.length === 0) {
-    return { title: 'Page Not Found' }
+    return { title: locale === 'es' ? 'Página No Encontrada' : 'Page Not Found' }
   }
 
   const stateName = stateInfo.name
+  const topCities = pages.slice(0, 3).map(p => p.cityName).join(', ')
+
+  const title = locale === 'es'
+    ? `Abogados de Accidentes de Auto en ${stateName} | Consulta Gratis por Ciudad`
+    : `${stateName} Car Accident Lawyers | Find an Attorney by City`
+
+  const description = locale === 'es'
+    ? `Encuentra un abogado de accidentes de auto en ${stateName}. Consultas gratuitas en ${pages.length} ciudades incluyendo ${topCities}. Sin honorarios si no ganas.`
+    : `Find a car accident lawyer in ${stateName}. Free consultations in ${pages.length} cities including ${topCities}. No fee unless you win.`
+
+  const ogDescription = locale === 'es'
+    ? `Encuentra un abogado de accidentes de auto en ${stateName}. Consultas gratuitas en ${pages.length} ciudades. Sin honorarios si no ganas.`
+    : `Find a car accident lawyer in ${stateName}. Free consultations in ${pages.length} cities. No fee unless you win.`
 
   return {
-    title: `${stateName} Car Accident Lawyers | Find an Attorney by City`,
-    description: `Find a car accident lawyer in ${stateName}. Free consultations in ${pages.length} cities including ${pages.slice(0, 3).map(p => p.cityName).join(', ')}. No fee unless you win.`,
+    title,
+    description,
     openGraph: {
-      title: `${stateName} Car Accident Lawyers | Find an Attorney by City`,
-      description: `Find a car accident lawyer in ${stateName}. Free consultations in ${pages.length} cities. No fee unless you win.`,
+      title,
+      description: ogDescription,
       url: localeUrl(locale, `/car-accident-lawyer/${stateSlug}`),
       type: 'website',
     },
@@ -102,7 +115,8 @@ function generateSchema(stateSlug: string, stateName: string, pages: { cityName:
 }
 
 export default async function StateLawyerHub({ params }: PageProps) {
-  const { state: stateSlug } = await params
+  const { state: stateSlug, locale } = await params
+  setRequestLocale(locale)
   const stateInfo = getStateBySlug(stateSlug)
   const pages = getLawyerPagesForState(stateSlug)
 
@@ -110,7 +124,7 @@ export default async function StateLawyerHub({ params }: PageProps) {
     notFound()
   }
 
-  const { breadcrumbSchema, webPageSchema } = generateSchema(stateSlug, stateInfo.name, pages, await getLocale())
+  const { breadcrumbSchema, webPageSchema } = generateSchema(stateSlug, stateInfo.name, pages, locale)
   const t = await getTranslations()
 
   // Get state-specific legal info from the first page (all same state)

@@ -3,7 +3,7 @@ import { Clock, FileText, Shield, CheckCircle2 } from 'lucide-react'
 import LeadForm from '@/components/LeadForm'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
-import { getTranslations } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import type { Metadata } from 'next'
 import { localeAlternates, localeUrl } from '@/lib/seo'
 
@@ -58,10 +58,38 @@ const baseMetadata: Metadata = {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { ...baseMetadata, openGraph: { ...baseMetadata.openGraph, url: localeUrl(locale) }, alternates: localeAlternates(locale, '') }
+  const esMetadata: Partial<Metadata> = locale === 'es'
+    ? {
+        title: 'Ayuda en Accidentes de Auto | Guía Gratuita de Seguros',
+        description: '¿Tuviste un accidente de auto? Obtén guía gratuita sobre reclamos de seguros, derechos de reparación y negociación de compensación — sin abogados ni costos.',
+        keywords: ['ayuda accidente de auto', 'ayuda reclamo seguro', 'guía accidente de auto', 'collision help', 'seguro accidente de auto'],
+        openGraph: {
+          title: 'Ayuda en Accidentes de Auto | Guía Gratuita de Seguros',
+          description: '¿Tuviste un accidente de auto? Obtén guía gratuita sobre reclamos de seguros, derechos de reparación y negociación de compensación.',
+          siteName: 'Collision Help',
+          type: 'website',
+        },
+        twitter: {
+          card: 'summary_large_image',
+          title: 'Ayuda en Accidentes de Auto | Guía Gratuita',
+          description: 'Guía gratuita sobre reclamos de seguros, derechos de reparación y compensaciones tras un accidente de auto.',
+        },
+      }
+    : {}
+  return {
+    ...baseMetadata,
+    ...esMetadata,
+    openGraph: {
+      ...(esMetadata.openGraph ?? baseMetadata.openGraph),
+      url: localeUrl(locale),
+    },
+    alternates: localeAlternates(locale, ''),
+  }
 }
 
-export default async function Home() {
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  setRequestLocale(locale)
   const t = await getTranslations()
 
   const steps = [

@@ -5,7 +5,7 @@ import { lawyerPagesByState } from '@/content/lawyers/lawyer-pages'
 import { getStateBySlug } from '@/content/locations/states'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
-import { getLocale, getTranslations } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import {
   Scale,
   MapPin,
@@ -29,7 +29,26 @@ const baseMetadata: Metadata = {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { ...baseMetadata, openGraph: { ...baseMetadata.openGraph, url: localeUrl(locale, '/car-accident-lawyer') }, alternates: localeAlternates(locale, '/car-accident-lawyer') }
+  const esMetadata: Partial<Metadata> = locale === 'es'
+    ? {
+        title: 'Encuentra Abogado de Accidentes de Auto | Consulta Gratis por Ciudad',
+        description: 'Encuentra un abogado con experiencia en accidentes de auto en tu ciudad. Consultas gratuitas, sin honorarios si no ganas. Explora abogados por estado y ciudad.',
+        openGraph: {
+          title: 'Encuentra Abogado de Accidentes de Auto | Consulta Gratis por Ciudad',
+          description: 'Encuentra un abogado con experiencia en accidentes de auto en tu ciudad. Consultas gratuitas, sin honorarios si no ganas.',
+          type: 'website',
+        },
+      }
+    : {}
+  return {
+    ...baseMetadata,
+    ...esMetadata,
+    openGraph: {
+      ...(esMetadata.openGraph ?? baseMetadata.openGraph),
+      url: localeUrl(locale, '/car-accident-lawyer'),
+    },
+    alternates: localeAlternates(locale, '/car-accident-lawyer'),
+  }
 }
 
 // Generate schema for the hub page
@@ -84,9 +103,10 @@ function generateSchema(statesWithLawyers: { slug: string; name: string; cityCou
   return { breadcrumbSchema, webPageSchema, itemListSchema }
 }
 
-export default async function CarAccidentLawyerHub() {
+export default async function CarAccidentLawyerHub({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  setRequestLocale(locale)
   const t = await getTranslations()
-  const locale = await getLocale()
 
   // Get state information for each state with lawyer pages
   const statesWithLawyers = Object.entries(lawyerPagesByState).map(([stateSlug, pages]) => {

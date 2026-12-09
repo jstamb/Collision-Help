@@ -24,14 +24,39 @@ const baseMetadata: Metadata = {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  // SEO Utils test #6: English-only title/description override. /es keeps baseMetadata.
-  const enOverrides: Metadata = locale === 'en'
+  // SEO Utils test #6: English-only title/description override. /es gets localized Spanish metadata.
+  const localeOverrides: Metadata = locale === 'en'
     ? {
         title: { absolute: 'Totaled Car Value & Payout Calculator: Is My Car Totaled?' },
         description: "Check if your car is totaled under your state's total loss threshold, then estimate your payout from its actual cash value (ACV) minus your deductible.",
       }
-    : {}
-  return { ...baseMetadata, ...enOverrides, openGraph: { ...baseMetadata.openGraph, url: localeUrl(locale, '/tools/total-loss-calculator') }, alternates: localeAlternates(locale, '/tools/total-loss-calculator') }
+    : locale === 'es'
+      ? {
+          title: '¿Es Pérdida Total Mi Auto? | Calculadora Gratis por Estado (2026)',
+          description: 'Calculadora gratuita de pérdida total — verifica al instante si tu auto es pérdida total según el umbral de tu estado. Calcula valor real (ACV), salvamento y pago estimado.',
+          keywords: 'calculadora pérdida total, es pérdida total mi auto, valor real en efectivo, umbral de pérdida total por estado, pago seguro auto',
+          openGraph: {
+            title: 'Calculadora de Pérdida Total | ¿Es Pérdida Total Mi Auto? (2026)',
+            description: 'Verifica al instante si tu auto es pérdida total y estima el pago del seguro según las reglas de tu estado.',
+            type: 'website',
+            siteName: 'Collision Help',
+          },
+          twitter: {
+            card: 'summary_large_image',
+            title: 'Calculadora de Pérdida Total | ¿Es Pérdida Total Mi Auto? (2026)',
+            description: 'Descubre si tu auto es pérdida total y calcula el pago estimado de tu seguro.',
+          },
+        }
+      : {}
+  return {
+    ...baseMetadata,
+    ...localeOverrides,
+    openGraph: {
+      ...(localeOverrides.openGraph ?? baseMetadata.openGraph),
+      url: localeUrl(locale, '/tools/total-loss-calculator'),
+    },
+    alternates: localeAlternates(locale, '/tools/total-loss-calculator'),
+  }
 }
 
 export default function TotalLossCalculatorLayout({

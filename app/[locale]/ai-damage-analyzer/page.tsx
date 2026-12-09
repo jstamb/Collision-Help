@@ -4,7 +4,7 @@ import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import AnalyzerForm from '@/components/AnalyzerForm'
 import { Camera, Shield, Clock, FileText, CheckCircle, Zap } from 'lucide-react'
-import { getTranslations } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { localeAlternates, localeUrl } from '@/lib/seo'
 
 const baseMetadata: Metadata = {
@@ -20,10 +20,32 @@ const baseMetadata: Metadata = {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { ...baseMetadata, openGraph: { ...baseMetadata.openGraph, url: localeUrl(locale, '/ai-damage-analyzer') }, alternates: localeAlternates(locale, '/ai-damage-analyzer') }
+  const esMetadata: Partial<Metadata> = locale === 'es'
+    ? {
+        title: 'Analizador de Daños por Accidente con IA | Evaluación Gratis',
+        description: 'Sube fotos de los daños de tu accidente de auto y obtén un análisis instantáneo con IA. Conoce la fortaleza de tu caso, daños estimados y opciones legales en minutos.',
+        keywords: 'analizador de daños ia, análisis de accidente de auto, evaluación de daños, reporte de daños gratis',
+        openGraph: {
+          title: 'Analizador de Daños por Accidente con IA | Evaluación Gratis',
+          description: 'Sube fotos de los daños de tu accidente y obtén un análisis instantáneo con IA en minutos.',
+          type: 'website',
+        },
+      }
+    : {}
+  return {
+    ...baseMetadata,
+    ...esMetadata,
+    openGraph: {
+      ...(esMetadata.openGraph ?? baseMetadata.openGraph),
+      url: localeUrl(locale, '/ai-damage-analyzer'),
+    },
+    alternates: localeAlternates(locale, '/ai-damage-analyzer'),
+  }
 }
 
-export default async function AIDamageAnalyzerPage() {
+export default async function AIDamageAnalyzerPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  setRequestLocale(locale)
   const t = await getTranslations('aiAnalyzerPage')
 
   const features = [

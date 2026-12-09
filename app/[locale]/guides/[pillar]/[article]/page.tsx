@@ -3,7 +3,7 @@ import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Link } from '@/i18n/navigation'
 import { pillars, getPillar, getArticle, getTranslatedPillar, getTranslatedPillars, Pillar } from '@/content/guides/pillars'
-import { getLocale, getTranslations } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import Breadcrumbs from '@/components/layout/Breadcrumbs'
@@ -252,17 +252,28 @@ export async function generateStaticParams() {
 // Generate metadata
 export async function generateMetadata({ params }: { params: Promise<{ pillar: string; article: string; locale: string }> }): Promise<Metadata> {
   const { pillar: pillarSlug, article: articleSlug, locale } = await params
-  const pillar = getPillar(pillarSlug)
-  const article = getArticle(pillarSlug, articleSlug)
-  if (!pillar || !article) return {}
+  const basePillar = getPillar(pillarSlug)
+  const baseArticle = getArticle(pillarSlug, articleSlug)
+  if (!basePillar || !baseArticle) return {}
 
-  const alternates = localeAlternates(locale, `/guides/${pillar.slug}/${article.slug}`)
+  let pillar = basePillar
+  let article = baseArticle
+  if (locale === 'es') {
+    const tContent = await getTranslations({ locale, namespace: 'guidesContent' })
+    const translatedPillar = getTranslatedPillar(pillarSlug, tContent)
+    if (translatedPillar) {
+      pillar = translatedPillar
+      article = translatedPillar.articles.find(a => a.slug === articleSlug) || baseArticle
+    }
+  }
+
+  const alternates = localeAlternates(locale, `/guides/${basePillar.slug}/${baseArticle.slug}`)
   const canonicalUrl = alternates.canonical as string
 
   return {
-    // Per-article English-only overrides (seoTitle / metaDescription); every other page keeps the default.
-    title: (locale === 'en' && article.seoTitle) || `${article.title} | ${pillar.shortTitle}`,
-    description: (locale === 'en' && article.metaDescription) || article.description,
+    // Per-article English-only overrides (seoTitle / metaDescription); every other page uses localized title/description.
+    title: (locale === 'en' && baseArticle.seoTitle) || `${article.title} | ${pillar.shortTitle}`,
+    description: (locale === 'en' && baseArticle.metaDescription) || article.description,
     alternates,
     openGraph: {
       title: article.title,
@@ -274,13 +285,13 @@ export async function generateMetadata({ params }: { params: Promise<{ pillar: s
   }
 }
 
-export default async function ArticlePage({ params }: { params: Promise<{ pillar: string; article: string }> }) {
-  const { pillar: pillarSlug, article: articleSlug } = await params
+export default async function ArticlePage({ params }: { params: Promise<{ pillar: string; article: string; locale: string }> }) {
+  const { pillar: pillarSlug, article: articleSlug, locale } = await params
+  setRequestLocale(locale)
   const basePillar = getPillar(pillarSlug)
   const baseArticle = getArticle(pillarSlug, articleSlug)
   const tContent = await getTranslations('guidesContent')
   const t = await getTranslations('articlePage')
-  const locale = await getLocale()
 
   if (!basePillar || !baseArticle) {
     notFound()

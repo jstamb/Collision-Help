@@ -1622,6 +1622,95 @@
           "faq5Q": "What is the statute of limitations for car accidents?",
           "faq5A": "Most states allow 2-3 years to file a lawsuit after a car accident. Some states have shorter deadlines (1 year in Kentucky and Louisiana). Claims against government entities often have much shorter notice requirements (sometimes 30-180 days)."
         }
+      },
+      "defectiveSafetyEquipment": {
+        "title": "Defective Safety Equipment Guide",
+        "shortTitle": "Defective Equipment",
+        "description": "When seat belts fail or airbags don't deploy, you may have a product liability claim against the manufacturer. Learn about your legal options for defective auto safety equipment.",
+        "articles": {
+          "seatBeltFailureLawsuit": {
+            "title": "Seat Belt Failure Lawsuits: Your Complete Guide",
+            "description": "How to sue when your seat belt fails, malfunctions, or doesn't protect you during a crash.",
+            "readingTime": "10 min read"
+          },
+          "airbagDidntDeployCanYouSue": {
+            "title": "Can You Sue If Your Airbag Didn't Deploy?",
+            "description": "Your legal options when airbags fail to deploy during an accident.",
+            "readingTime": "9 min read"
+          },
+          "sueCarManufacturerDefectiveSafetyEquipment": {
+            "title": "Suing Car Manufacturers for Defective Safety Equipment",
+            "description": "How to hold automakers accountable for dangerous seat belts and airbags.",
+            "readingTime": "11 min read"
+          },
+          "seatBeltFailureSettlementAmounts": {
+            "title": "Seat Belt Failure Settlement Amounts",
+            "description": "Average settlements and verdicts in defective seat belt lawsuits.",
+            "readingTime": "8 min read"
+          },
+          "airbagFailureLawsuitSettlements": {
+            "title": "Airbag Failure Lawsuit Settlements",
+            "description": "What compensation to expect when airbags malfunction or fail to deploy.",
+            "readingTime": "8 min read"
+          },
+          "typesOfSeatBeltDefects": {
+            "title": "Types of Seat Belt Defects and Malfunctions",
+            "description": "Common seat belt failures: retractor problems, latch failures, webbing tears, and more.",
+            "readingTime": "9 min read"
+          },
+          "preserveEvidenceEquipmentFailure": {
+            "title": "How to Preserve Evidence After Equipment Failure",
+            "description": "Critical steps to document seat belt and airbag failures for your lawsuit.",
+            "readingTime": "7 min read"
+          },
+          "productLiabilityVsCarAccidentClaims": {
+            "title": "Product Liability vs. Car Accident Claims",
+            "description": "Understanding the difference between suing the other driver and suing the manufacturer.",
+            "readingTime": "8 min read"
+          },
+          "seatBeltRetractorFailure": {
+            "title": "Seat Belt Retractor Failure Lawsuits",
+            "description": "When seat belt retractors fail to lock during impact.",
+            "readingTime": "7 min read"
+          },
+          "airbagSensorFailure": {
+            "title": "Airbag Sensor Failure: Who Is Liable?",
+            "description": "When defective sensors cause airbags to fail or deploy incorrectly.",
+            "readingTime": "7 min read"
+          },
+          "takataAirbagRecallLawsuits": {
+            "title": "Takata Airbag Recall Lawsuits",
+            "description": "Your rights if injured by exploding Takata airbag inflators.",
+            "readingTime": "8 min read"
+          },
+          "whoCanBeSuedDefectiveEquipment": {
+            "title": "Who Can Be Sued for Defective Safety Equipment?",
+            "description": "All parties that may be liable: manufacturers, dealers, and repair shops.",
+            "readingTime": "7 min read"
+          },
+          "rearEndCollisionSeatBeltFailure": {
+            "title": "Rear-End Collision Seat Belt Failures",
+            "description": "Special considerations when seat belts fail in rear-end crashes.",
+            "readingTime": "8 min read"
+          },
+          "airbagInjuriesExcessiveDeployment": {
+            "title": "Airbag Injuries from Excessive Deployment Force",
+            "description": "When airbags deploy too forcefully and cause injuries instead of preventing them.",
+            "readingTime": "7 min read"
+          }
+        },
+        "faqs": {
+          "faq1Q": "Can I sue if my seat belt failed in a car accident?",
+          "faq1A": "Yes. If your seat belt failed, didn't lock properly, or broke during an accident, you may have a product liability claim against the seat belt or vehicle manufacturer. These cases are separate from your claim against the at-fault driver.",
+          "faq2Q": "What is the average settlement for airbags not deploying?",
+          "faq2A": "Airbag failure settlements typically range from $100,000 to over $1 million depending on injury severity. Cases involving wrongful death, paralysis, or traumatic brain injury often result in multi-million dollar verdicts.",
+          "faq3Q": "Who is liable when a seat belt fails?",
+          "faq3A": "Multiple parties can be held liable: the vehicle manufacturer, the seat belt manufacturer, component suppliers, and sometimes dealers or repair shops if they improperly installed or repaired the seat belt.",
+          "faq4Q": "How do I prove my seat belt was defective?",
+          "faq4A": "Preserve the vehicle and seat belt as evidence. An expert will inspect for defects like retractor failure, latch problems, or webbing tears. Medical records showing enhanced injuries from the failure are also crucial.",
+          "faq5Q": "What should I do if my airbag didn't deploy?",
+          "faq5A": "Don't let the vehicle be destroyed. Document everything with photos. Get medical treatment immediately. Contact a product liability attorney who can arrange for an expert inspection of the airbag system before evidence is lost."
+        }
       }
     }
   },
@@ -1724,5 +1813,19 @@
     "faq7A": "Yes, gap insurance covers the difference between what you owe on your car loan and what the insurance company pays for the total loss. This is especially valuable for new cars that depreciate quickly or if you made a small down payment. Gap insurance is typically purchased when you buy or lease the vehicle.",
     "faq8Q": "What happens to my car loan if my car is totaled?",
     "faq8A": "You're still responsible for paying off your car loan even if your car is totaled. The insurance settlement goes first to your lienholder (the bank or finance company). If the settlement doesn't cover the full loan balance, you'll owe the difference unless you have gap insurance."
+  },
+  "toolsHub": {
+    "badge": "100% Free Interactive Tools",
+    "title": "Free Car Accident Calculators & Tools",
+    "description": "Estimate your total loss payout, calculate potential insurance settlement value, or evaluate vehicle damage with our free interactive tools.",
+    "metaTitle": "Free Car Accident Calculators & Tools",
+    "metaDescription": "Free interactive car accident tools: Total Loss Calculator, Settlement Payout Estimator, and AI Damage Analyzer. Understand your claim value in minutes.",
+    "openTool": "Open Tool",
+    "analyzerDesc": "Get an instant evaluation of your vehicle damage, case strength, and claim next steps.",
+    "settlementDesc": "Estimate your car accident insurance settlement based on medical bills, lost wages, and injury severity.",
+    "totalLossDesc": "Check whether your car is totaled under your state's threshold and calculate ACV minus deductible.",
+    "guidesTitle": "Need Step-by-Step Claim Guidance?",
+    "guidesDescription": "Pair our calculators with our 50-state insurance guides to negotiate a fair payout.",
+    "browseGuides": "Browse Accident Guides"
   }
 }

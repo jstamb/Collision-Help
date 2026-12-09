@@ -6,8 +6,8 @@ import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import Breadcrumbs from '@/components/layout/Breadcrumbs'
 import { Button } from '@/components/ui/Button'
-import { getTranslations } from 'next-intl/server'
-import { localeAlternates } from '@/lib/seo'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
+import { localeAlternates, localeUrl } from '@/lib/seo'
 
 const baseMetadata: Metadata = {
   title: 'About Collision Help | Free Car Accident Resource Hub',
@@ -16,10 +16,25 @@ const baseMetadata: Metadata = {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { ...baseMetadata, alternates: localeAlternates(locale, '/about') }
+  const esMetadata: Partial<Metadata> = locale === 'es'
+    ? {
+        title: 'Sobre Collision Help | Centro Gratuito de Recursos',
+        description: 'Collision Help es un centro de recursos 100% gratuito para víctimas de accidentes de auto. Nuestras guías, herramientas y análisis con IA te ayudan a conocer tus derechos.',
+        openGraph: {
+          title: 'Sobre Collision Help | Centro Gratuito de Recursos',
+          description: 'Collision Help es un centro de recursos 100% gratuito para víctimas de accidentes de auto.',
+          url: localeUrl(locale, '/about'),
+          type: 'website',
+          siteName: 'Collision Help',
+        },
+      }
+    : {}
+  return { ...baseMetadata, ...esMetadata, alternates: localeAlternates(locale, '/about') }
 }
 
-export default async function AboutPage() {
+export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  setRequestLocale(locale)
   const t = await getTranslations('about')
 
   const features = [

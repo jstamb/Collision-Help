@@ -1722,7 +1722,110 @@
           "faq5Q": "¿Cuál es el plazo de prescripción para accidentes de auto?",
           "faq5A": "La mayoría de los estados permiten 2-3 años para presentar una demanda después de un accidente de auto. Algunos estados tienen plazos más cortos (1 año en Kentucky y Luisiana). Los reclamos contra entidades gubernamentales a menudo tienen requisitos de notificación mucho más cortos (a veces 30-180 días)."
         }
+      },
+      "defectiveSafetyEquipment": {
+        "title": "Guía de Equipos de Seguridad Defectuosos",
+        "shortTitle": "Equipos Defectuosos",
+        "description": "Cuando los cinturones de seguridad fallan o las bolsas de aire no se despliegan, podrías tener un reclamo por responsabilidad del producto contra el fabricante.",
+        "articles": {
+          "seatBeltFailureLawsuit": {
+            "title": "Demandas por Falla del Cinturón de Seguridad: Guía Completa",
+            "description": "Cómo demandar cuando tu cinturón de seguridad falla o no te protege durante un choque.",
+            "readingTime": "10 min de lectura"
+          },
+          "airbagDidntDeployCanYouSue": {
+            "title": "¿Puedes Demandar si No Se Desplegó la Bolsa de Aire?",
+            "description": "Tus opciones legales cuando las bolsas de aire fallan durante un accidente.",
+            "readingTime": "9 min de lectura"
+          },
+          "sueCarManufacturerDefectiveSafetyEquipment": {
+            "title": "Demandar a Fabricantes por Equipos de Seguridad Defectuosos",
+            "description": "Cómo responsabilizar a los fabricantes de autos por cinturones y bolsas de aire defectuosas.",
+            "readingTime": "11 min de lectura"
+          },
+          "seatBeltFailureSettlementAmounts": {
+            "title": "Montos de Compensación por Falla de Cinturón de Seguridad",
+            "description": "Compensaciones promedio y veredictos en demandas por cinturones defectuosos.",
+            "readingTime": "8 min de lectura"
+          },
+          "airbagFailureLawsuitSettlements": {
+            "title": "Compensaciones por Demandas de Falla en Bolsas de Aire",
+            "description": "Qué compensación esperar cuando las bolsas de aire fallan o no se despliegan.",
+            "readingTime": "8 min de lectura"
+          },
+          "typesOfSeatBeltDefects": {
+            "title": "Tipos de Defectos y Fallas del Cinturón de Seguridad",
+            "description": "Fallas comunes: problemas en el retractor, hebilla defectuosa, desgarros y más.",
+            "readingTime": "9 min de lectura"
+          },
+          "preserveEvidenceEquipmentFailure": {
+            "title": "Cómo Preservar Evidencia Tras una Falla de Equipo",
+            "description": "Pasos críticos para documentar fallas de cinturones y bolsas de aire para tu demanda.",
+            "readingTime": "7 min de lectura"
+          },
+          "productLiabilityVsCarAccidentClaims": {
+            "title": "Responsabilidad del Producto vs. Reclamos por Accidente",
+            "description": "Entendiendo la diferencia entre demandar al otro conductor y al fabricante.",
+            "readingTime": "8 min de lectura"
+          },
+          "seatBeltRetractorFailure": {
+            "title": "Demandas por Falla del Retractor del Cinturón",
+            "description": "Cuando los retractores del cinturón de seguridad no bloquean durante el impacto.",
+            "readingTime": "7 min de lectura"
+          },
+          "airbagSensorFailure": {
+            "title": "Falla del Sensor de la Bolsa de Aire: ¿Quién es Responsable?",
+            "description": "Cuando sensores defectuosos impiden que las bolsas de aire funcionen correctamente.",
+            "readingTime": "7 min de lectura"
+          },
+          "takataAirbagRecallLawsuits": {
+            "title": "Demandas por Retiro de Bolsas de Aire Takata",
+            "description": "Tus derechos si sufriste lesiones por infladores defectuosos de Takata.",
+            "readingTime": "8 min de lectura"
+          },
+          "whoCanBeSuedDefectiveEquipment": {
+            "title": "¿A Quién Se Puede Demandar por Equipos Defectuosos?",
+            "description": "Todas las partes responsables: fabricantes, concesionarios y talleres.",
+            "readingTime": "7 min de lectura"
+          },
+          "rearEndCollisionSeatBeltFailure": {
+            "title": "Fallas de Cinturón de Seguridad en Choques Traseros",
+            "description": "Consideraciones especiales cuando los cinturones fallan en colisiones traseras.",
+            "readingTime": "8 min de lectura"
+          },
+          "airbagInjuriesExcessiveDeployment": {
+            "title": "Lesiones por Fuerza Excesiva de la Bolsa de Aire",
+            "description": "Cuando las bolsas de aire se despliegan con demasiada fuerza y causan lesiones.",
+            "readingTime": "7 min de lectura"
+          }
+        },
+        "faqs": {
+          "faq1Q": "¿Puedo demandar si mi cinturón de seguridad falló en un accidente?",
+          "faq1A": "Sí. Si tu cinturón falló, no bloqueó correctamente o se rompió durante un accidente, podrías tener un reclamo de responsabilidad del producto contra el fabricante. Estos casos son independientes de tu reclamo contra el conductor culpable.",
+          "faq2Q": "¿Cuál es la compensación promedio cuando no se despliega la bolsa de aire?",
+          "faq2A": "Las compensaciones por fallas en bolsas de aire suelen variar entre $100,000 y más de $1 millón según la gravedad de las lesiones.",
+          "faq3Q": "¿Quién es responsable cuando falla un cinturón de seguridad?",
+          "faq3A": "Varias partes pueden ser responsables: el fabricante del vehículo, el fabricante del cinturón, proveedores de componentes y talleres si lo repararon mal.",
+          "faq4Q": "¿Cómo pruebo que mi cinturón de seguridad era defectuoso?",
+          "faq4A": "Preserva el vehículo y el cinturón como evidencia para una inspección pericial y conserva todos los registros médicos que demuestren lesiones agravadas.",
+          "faq5Q": "¿Qué debo hacer si mi bolsa de aire no se desplegó?",
+          "faq5A": "No permitas que destruyan el vehículo, documenta todo con fotos, busca atención médica inmediata y consulta a un abogado de responsabilidad de productos."
+        }
       }
     }
+  },
+  "toolsHub": {
+    "badge": "Herramientas Interactivas 100% Gratis",
+    "title": "Calculadoras y Herramientas Gratuitas de Accidentes de Auto",
+    "description": "Estima tu pago por pérdida total, calcula el valor potencial de tu compensación o evalúa los daños de tu vehículo con nuestras herramientas gratuitas.",
+    "metaTitle": "Calculadoras y Herramientas Gratis de Accidentes de Auto",
+    "metaDescription": "Herramientas gratuitas para accidentes de auto: Calculadora de Pérdida Total, Estimador de Compensación y Analizador de Daños con IA.",
+    "openTool": "Abrir Herramienta",
+    "analyzerDesc": "Obtén una evaluación instantánea de los daños de tu vehículo, fortaleza del caso y próximos pasos.",
+    "settlementDesc": "Estima la compensación de tu reclamo según facturas médicas, salarios perdidos y gravedad de las lesiones.",
+    "totalLossDesc": "Verifica si tu auto es pérdida total según el umbral de tu estado y calcula su valor real menos el deducible.",
+    "guidesTitle": "¿Necesitas Orientación Paso a Paso?",
+    "guidesDescription": "Combina nuestras calculadoras con nuestras guías de seguros por estado para negociar un pago justo.",
+    "browseGuides": "Explorar Guías de Accidentes"
   }
 }

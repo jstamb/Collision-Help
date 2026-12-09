@@ -19,7 +19,7 @@ export default function Footer() {
       { name: t('guides.accidentInjuries'), href: '/guides/accident-injuries' },
     ],
     tools: [
-      { name: t('tools.aiDamageAnalyzer'), href: '/' },
+      { name: t('tools.aiDamageAnalyzer'), href: '/ai-damage-analyzer' },
       { name: t('tools.settlementCalculator'), href: '/tools/settlement-calculator' },
       { name: t('tools.totalLossCalculator'), href: '/tools/total-loss-calculator' },
     ],
@@ -131,10 +131,10 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-slate-800">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-slate-300">
               &copy; {new Date().getFullYear()} {t('common.copyright')}
             </p>
-            <p className="text-xs text-slate-500 max-w-xl text-center md:text-right">
+            <p className="text-xs text-slate-300 max-w-xl text-center md:text-right">
               {t('common.disclaimer')}
             </p>
           </div>

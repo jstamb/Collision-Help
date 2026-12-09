@@ -9,7 +9,7 @@ import { pillars } from '@/content/guides/pillars'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import CallbackButton from '@/components/CallbackButton'
-import { getLocale, getTranslations } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import {
   MapPin,
   AlertTriangle,
@@ -62,16 +62,32 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const state = getStateBySlug(stateSlug)
 
   if (!city || !state) {
-    return { title: 'City Not Found' }
+    return { title: locale === 'es' ? 'Ciudad No Encontrada' : 'City Not Found' }
   }
 
+  const highwayText = city.highways.length > 0
+    ? ` (${city.highways.slice(0, 2).map(h => h.name).join(', ')})`
+    : ''
+
+  const title = locale === 'es'
+    ? `Ayuda por Accidente de Auto en ${city.name}, ${state.abbreviation} | Reclamos y Guías`
+    : city.metaTitle
+
+  const statuteEs = state.statuteOfLimitations.personalInjury
+    .replace(/\byears\b/gi, 'años')
+    .replace(/\byear\b/gi, 'año')
+
+  const description = locale === 'es'
+    ? `¿Tuviste un accidente de auto en ${city.name}, ${state.name}? Guía local de reclamos de seguro, vías principales${highwayText}, plazo de ${statuteEs} y derechos de reparación.`
+    : city.metaDescription
+
   return {
-    title: city.metaTitle,
-    description: city.metaDescription,
+    title,
+    description,
     keywords: city.keywords.join(', '),
     openGraph: {
-      title: city.metaTitle,
-      description: city.metaDescription,
+      title,
+      description,
       url: localeUrl(locale, `/locations/${stateSlug}/${citySlug}`),
       type: 'website',
     },
@@ -208,7 +224,8 @@ function generateSchema(city: CityData, stateData: ReturnType<typeof getStateByS
 }
 
 export default async function CityPage({ params }: PageProps) {
-  const { state: stateSlug, city: citySlug } = await params
+  const { state: stateSlug, city: citySlug, locale } = await params
+  setRequestLocale(locale)
   const city = getCityBySlug(stateSlug, citySlug)
   const state = getStateBySlug(stateSlug)
   const t = await getTranslations('cityPage')
@@ -217,7 +234,7 @@ export default async function CityPage({ params }: PageProps) {
     notFound()
   }
 
-  const schema = generateSchema(city, state, await getLocale())
+  const schema = generateSchema(city, state, locale)
   const otherCities = getCitiesForState(stateSlug).filter(c => c.slug !== citySlug)
   const lawyerPage = getLawyerPageBySlug(stateSlug, citySlug)
 

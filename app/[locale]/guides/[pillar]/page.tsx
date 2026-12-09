@@ -11,7 +11,7 @@ import GuideCard from '@/components/guides/GuideCard'
 import FAQAccordion from '@/components/shared/FAQAccordion'
 import CTABanner from '@/components/shared/CTABanner'
 import { ArrowRight, BookOpen, MapPin } from 'lucide-react'
-import { getLocale, getTranslations } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { localeAlternates, localeUrl } from '@/lib/seo'
 
 // Get featured cities for internal linking - prioritize states with pillar-specific articles
@@ -83,8 +83,14 @@ export async function generateStaticParams() {
 // Generate metadata with canonical URL and Open Graph
 export async function generateMetadata({ params }: { params: Promise<{ pillar: string; locale: string }> }): Promise<Metadata> {
   const { pillar: pillarSlug, locale } = await params
-  const pillar = getPillar(pillarSlug)
-  if (!pillar) return {}
+  const basePillar = getPillar(pillarSlug)
+  if (!basePillar) return {}
+
+  let pillar = basePillar
+  if (locale === 'es') {
+    const tContent = await getTranslations({ locale, namespace: 'guidesContent' })
+    pillar = getTranslatedPillar(pillarSlug, tContent) || basePillar
+  }
 
   const alternates = localeAlternates(locale, `/guides/${pillar.slug}`)
   const canonicalUrl = alternates.canonical as string
@@ -108,11 +114,11 @@ export async function generateMetadata({ params }: { params: Promise<{ pillar: s
   }
 }
 
-export default async function PillarHubPage({ params }: { params: Promise<{ pillar: string }> }) {
-  const { pillar: pillarSlug } = await params
+export default async function PillarHubPage({ params }: { params: Promise<{ pillar: string; locale: string }> }) {
+  const { pillar: pillarSlug, locale } = await params
+  setRequestLocale(locale)
   const basePillar = getPillar(pillarSlug)
   const t = await getTranslations('guidesPage')
-  const locale = await getLocale()
   const tContent = await getTranslations('guidesContent')
 
   if (!basePillar) {

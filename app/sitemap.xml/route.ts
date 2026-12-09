@@ -54,6 +54,7 @@ export async function GET() {
 
   // Tools pages
   const toolPaths = [
+    { path: '/tools', changefreq: 'monthly', priority: 0.85 },
     { path: '/tools/total-loss-calculator', changefreq: 'monthly', priority: 0.8 },
     { path: '/tools/settlement-calculator', changefreq: 'monthly', priority: 0.8 },
     { path: '/ai-damage-analyzer', changefreq: 'monthly', priority: 0.85 },

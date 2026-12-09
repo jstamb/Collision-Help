@@ -8,7 +8,7 @@ import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import CallbackButton from '@/components/CallbackButton'
 import LeadForm from '@/components/LeadForm'
-import { getLocale, getTranslations } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import {
   Scale,
   Clock,
@@ -57,15 +57,27 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const page = getLawyerPageBySlug(stateSlug, citySlug)
 
   if (!page) {
-    return { title: 'Page Not Found' }
+    return { title: locale === 'es' ? 'Página No Encontrada' : 'Page Not Found' }
   }
 
+  const title = locale === 'es'
+    ? `Abogado de Accidentes de Auto en ${page.cityName}, ${page.stateAbbreviation} | Consulta Gratis`
+    : page.metaTitle
+
+  const minCoverage = `${page.minimumCoverage.bodilyInjuryPerPerson / 1000}/${page.minimumCoverage.bodilyInjuryPerAccident / 1000}/${page.minimumCoverage.propertyDamage / 1000}`
+  const statuteEs = page.statuteOfLimitations.personalInjury
+    .replace(/\byears\b/gi, 'años')
+    .replace(/\byear\b/gi, 'año')
+  const description = locale === 'es'
+    ? `¿Buscas abogado de accidentes de auto en ${page.cityName}, ${page.stateFull}? Consulta gratis, sin costos si no ganas. Plazo legal de ${statuteEs} y cobertura mínima ${minCoverage}.`
+    : page.metaDescription
+
   return {
-    title: page.metaTitle,
-    description: page.metaDescription,
+    title,
+    description,
     openGraph: {
-      title: page.metaTitle,
-      description: page.metaDescription,
+      title,
+      description,
       url: localeUrl(locale, `/car-accident-lawyer/${stateSlug}/${citySlug}`),
       type: 'website',
     },
@@ -213,7 +225,8 @@ function generateSchema(page: LawyerPageData, locale: string) {
 }
 
 export default async function LawyerCityPage({ params }: PageProps) {
-  const { state: stateSlug, city: citySlug } = await params
+  const { state: stateSlug, city: citySlug, locale } = await params
+  setRequestLocale(locale)
   const page = getLawyerPageBySlug(stateSlug, citySlug)
 
   if (!page) {
@@ -223,7 +236,7 @@ export default async function LawyerCityPage({ params }: PageProps) {
   // Get linked city info page if it exists
   const cityInfoPage = getCityBySlug(stateSlug, citySlug)
 
-  const { attorneySchema, legalServiceSchema, faqSchema, breadcrumbSchema, faqItems } = generateSchema(page, await getLocale())
+  const { attorneySchema, legalServiceSchema, faqSchema, breadcrumbSchema, faqItems } = generateSchema(page, locale)
   const t = await getTranslations()
 
   return (

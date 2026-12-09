@@ -12,7 +12,7 @@ import {
   ArrowRight,
   Shield
 } from 'lucide-react'
-import { getLocale, getTranslations } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { localeAlternates, localeUrl } from '@/lib/seo'
 
 const baseMetadata: Metadata = {
@@ -26,12 +26,24 @@ const baseMetadata: Metadata = {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { ...baseMetadata, alternates: localeAlternates(locale, '/resources') }
+  const esMetadata: Partial<Metadata> = locale === 'es'
+    ? {
+        title: 'Recursos y Descargas Gratis para Accidentes de Auto',
+        description: 'Listas de verificación, plantillas y herramientas gratuitas para ayudarte a gestionar tu reclamo por accidente de auto y maximizar tu compensación.',
+        openGraph: {
+          title: 'Recursos y Descargas Gratis para Accidentes de Auto | Collision Help',
+          description: 'Listas de verificación, plantillas y herramientas gratuitas para ayudarte a gestionar tu reclamo por accidente de auto.',
+          url: localeUrl(locale, '/resources'),
+        },
+      }
+    : {}
+  return { ...baseMetadata, ...esMetadata, alternates: localeAlternates(locale, '/resources') }
 }
 
-export default async function ResourcesPage() {
+export default async function ResourcesPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  setRequestLocale(locale)
   const t = await getTranslations('resourcesPage')
-  const locale = await getLocale()
 
   // JSON-LD schema
   const jsonLd = {

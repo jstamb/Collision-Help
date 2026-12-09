@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import { FileText, CheckCircle, AlertTriangle, Scale, Shield, Handshake, Heart, Info, Mail } from 'lucide-react'
-import { getTranslations } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { localeAlternates } from '@/lib/seo'
 
@@ -18,10 +18,18 @@ const baseMetadata: Metadata = {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { ...baseMetadata, alternates: localeAlternates(locale, '/terms') }
+  const esMetadata: Partial<Metadata> = locale === 'es'
+    ? {
+        title: 'Términos de Servicio',
+        description: 'Términos de Servicio de Collision Help. Revisa las condiciones de uso de nuestro sitio web gratuito de asistencia en accidentes de auto y análisis de daños.',
+      }
+    : {}
+  return { ...baseMetadata, ...esMetadata, alternates: localeAlternates(locale, '/terms') }
 }
 
-export default async function TermsOfServicePage() {
+export default async function TermsOfServicePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  setRequestLocale(locale)
   const t = await getTranslations('terms')
   const tCommon = await getTranslations('common')
 

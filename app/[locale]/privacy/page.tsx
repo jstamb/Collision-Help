@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import { Shield, Lock, Eye, EyeOff, Database, UserCheck, Bell, Mail, CheckCircle, XCircle, Heart } from 'lucide-react'
-import { getTranslations } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { localeAlternates } from '@/lib/seo'
 
 const baseMetadata: Metadata = {
@@ -17,10 +17,18 @@ const baseMetadata: Metadata = {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { ...baseMetadata, alternates: localeAlternates(locale, '/privacy') }
+  const esMetadata: Partial<Metadata> = locale === 'es'
+    ? {
+        title: 'Política de Privacidad',
+        description: 'Política de Privacidad de Collision Help. Conoce cómo recopilamos, usamos y protegemos tu información personal en nuestros servicios de asistencia por accidentes.',
+      }
+    : {}
+  return { ...baseMetadata, ...esMetadata, alternates: localeAlternates(locale, '/privacy') }
 }
 
-export default async function PrivacyPolicyPage() {
+export default async function PrivacyPolicyPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  setRequestLocale(locale)
   const t = await getTranslations('privacy')
   const tCommon = await getTranslations('common')
 

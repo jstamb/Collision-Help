@@ -5,6 +5,9 @@ const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'standalone',
+  // Always render metadata (<title>, <meta>, canonical, hreflang) inside <head>
+  // instead of streaming it into <body> for crawlers/clients.
+  htmlLimitedBots: /.*/,
   images: {
     remotePatterns: [
       {

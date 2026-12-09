@@ -8,8 +8,8 @@ import Footer from '@/components/layout/Footer'
 import Breadcrumbs from '@/components/layout/Breadcrumbs'
 import GuideCard from '@/components/guides/GuideCard'
 import CTABanner from '@/components/shared/CTABanner'
-import { getTranslations } from 'next-intl/server'
-import { localeAlternates } from '@/lib/seo'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
+import { localeAlternates, localeUrl } from '@/lib/seo'
 
 const baseMetadata: Metadata = {
   title: 'Car Accident Guides & Resources',
@@ -18,10 +18,25 @@ const baseMetadata: Metadata = {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { ...baseMetadata, alternates: localeAlternates(locale, '/guides') }
+  const esMetadata: Partial<Metadata> = locale === 'es'
+    ? {
+        title: 'Guías y Recursos de Accidentes de Auto',
+        description: 'Guías completas sobre reclamos de seguros, disputas de pérdida total, derechos de reparación, determinación de culpa y más para ayudarte tras un accidente de auto.',
+        openGraph: {
+          title: 'Guías y Recursos de Accidentes de Auto | Collision Help',
+          description: 'Guías completas sobre reclamos de seguros, disputas de pérdida total, derechos de reparación y determinación de culpa.',
+          url: localeUrl(locale, '/guides'),
+          type: 'website',
+          siteName: 'Collision Help',
+        },
+      }
+    : {}
+  return { ...baseMetadata, ...esMetadata, alternates: localeAlternates(locale, '/guides') }
 }
 
-export default async function GuidesIndexPage() {
+export default async function GuidesIndexPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  setRequestLocale(locale)
   const t = await getTranslations('guidesHub')
   const tPage = await getTranslations('guidesPage')
   const tContent = await getTranslations('guidesContent')

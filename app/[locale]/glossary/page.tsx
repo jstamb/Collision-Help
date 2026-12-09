@@ -4,7 +4,7 @@ import { Link } from '@/i18n/navigation'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import { BookOpen, ArrowRight, ChevronRight } from 'lucide-react'
-import { getLocale, getTranslations } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { localeAlternates, localeUrl } from '@/lib/seo'
 
 const baseMetadata: Metadata = {
@@ -18,7 +18,18 @@ const baseMetadata: Metadata = {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { ...baseMetadata, alternates: localeAlternates(locale, '/glossary') }
+  const esMetadata: Partial<Metadata> = locale === 'es'
+    ? {
+        title: 'Glosario de Accidentes de Auto y Seguros',
+        description: 'Glosario completo de términos de accidentes de auto y seguros. Entiende ACV, pérdida total, responsabilidad civil, PIP y más términos de reclamos.',
+        openGraph: {
+          title: 'Glosario de Accidentes de Auto y Seguros | Collision Help',
+          description: 'Glosario completo de términos de accidentes de auto y seguros para entender tu reclamo.',
+          url: localeUrl(locale, '/glossary'),
+        },
+      }
+    : {}
+  return { ...baseMetadata, ...esMetadata, alternates: localeAlternates(locale, '/glossary') }
 }
 
 interface GlossaryTerm {
@@ -368,9 +379,10 @@ const glossaryTerms: Record<string, GlossaryTerm[]> = {
 const activeLetters = Object.keys(glossaryTerms).sort()
 const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
 
-export default async function GlossaryPage() {
+export default async function GlossaryPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  setRequestLocale(locale)
   const t = await getTranslations('glossaryPage')
-  const locale = await getLocale()
 
   // JSON-LD schema
   const jsonLd = {

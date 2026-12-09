@@ -24,7 +24,33 @@ const baseMetadata: Metadata = {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { ...baseMetadata, openGraph: { ...baseMetadata.openGraph, url: localeUrl(locale, '/tools/settlement-calculator') }, alternates: localeAlternates(locale, '/tools/settlement-calculator') }
+  const esMetadata: Partial<Metadata> = locale === 'es'
+    ? {
+        title: 'Calculadora de Compensación por Accidente | Estimador Gratis (2026)',
+        description: 'Calculadora gratuita para estimar la compensación de tu reclamo por accidente de auto. Ingresa facturas médicas, salarios perdidos y lesiones para calcular tu pago potencial.',
+        keywords: 'calculadora de compensación, calculadora de reclamo de seguro, estimador de pago por accidente, indemnización por accidente de auto',
+        openGraph: {
+          title: 'Calculadora de Compensación por Accidente | Estimador Gratis (2026)',
+          description: 'Calculadora gratuita para estimar la compensación de tu reclamo por accidente de auto según gastos médicos, salarios perdidos y lesiones.',
+          type: 'website',
+          siteName: 'Collision Help',
+        },
+        twitter: {
+          card: 'summary_large_image',
+          title: 'Calculadora de Compensación por Accidente | Estimador Gratis',
+          description: 'Estima el pago potencial de tu reclamo de seguro según tus lesiones, gastos médicos y daños.',
+        },
+      }
+    : {}
+  return {
+    ...baseMetadata,
+    ...esMetadata,
+    openGraph: {
+      ...(esMetadata.openGraph ?? baseMetadata.openGraph),
+      url: localeUrl(locale, '/tools/settlement-calculator'),
+    },
+    alternates: localeAlternates(locale, '/tools/settlement-calculator'),
+  }
 }
 
 export default function SettlementCalculatorLayout({
