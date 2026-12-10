@@ -348,6 +348,33 @@ export default async function StateLawyerHub({ params }: PageProps) {
                   </p>
                 </div>
               </div>
+
+              {stateSlug === 'california' && (
+                <div className="mt-10 bg-slate-50 border border-slate-200 rounded-xl p-6">
+                  <h3 className="text-lg font-bold text-gray-900 mb-2">
+                    2026 California Claim &amp; Attorney Comparison Guides
+                  </h3>
+                  <p className="text-sm text-gray-600 mb-4">
+                    Benchmark your claim value and review contingency fee structures before speaking with an adjuster or signing a retainer.
+                  </p>
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <Link
+                      href="/guides/state-insurance-laws/best-car-accident-claim-help-california"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-900 hover:underline"
+                    >
+                      5 Best Free Car Accident Claim Help Options in California (2026)
+                      <ChevronRight className="w-4 h-4" />
+                    </Link>
+                    <Link
+                      href="/guides/state-insurance-laws/how-to-compare-car-accident-lawyers-california"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-900 hover:underline"
+                    >
+                      How to Compare Car Accident Lawyers in California (2026)
+                      <ChevronRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </section>

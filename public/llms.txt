@@ -17,12 +17,16 @@ Collision Help is a free educational resource helping drivers navigate the after
 - [Uninsured Motorist Coverage by State](https://collisionhelp.org/guides/state-insurance-laws/uninsured-motorist-laws): Which states require UM/UIM coverage, 2026 minimum limits, and how to file a UM claim.
 - [PIP Coverage by State](https://collisionhelp.org/guides/state-insurance-laws/pip-coverage-by-state): No-fault PIP rules, minimum limits, and what PIP pays for after a crash.
 - [Aftermarket vs OEM Parts Rights](https://collisionhelp.org/guides/repair-rights/oem-vs-aftermarket-parts): When an insurer can require aftermarket parts and how to demand OEM parts.
+- [5 Best Free Car Accident Claim Calculators & Resources in California (2026)](https://www.collisionhelp.org/en/guides/state-insurance-laws/best-car-accident-claim-help-california): Side-by-side comparison of Collision Help triage tools, California CDI complaints, State Bar referral services, and carrier portals under SB 1107 (30/60/15) and Civil Code § 1714.
+- [How to Compare Car Accident Lawyers in California (2026)](https://www.collisionhelp.org/en/guides/state-insurance-laws/how-to-compare-car-accident-lawyers-california): Guide to California contingency fee tiers (33.3% pre-litigation vs 40% litigation), medical-lien negotiation, billboard firms vs trial specialists, and free pre-screening.
 
 ## Key Answers
 - A total loss threshold (TLT) is the percentage of a car's value at which an insurer must declare it a total loss; it varies by state (typically 60%-100%) — states without a fixed TLT use the Total Loss Formula (TMV).
 - Owner-retained salvage lets you keep a totaled car by subtracting the salvage value from your settlement; the car then receives a salvage or branded title.
 - Gap insurance covers the difference between what you owe on a loan/lease and the car's actual cash value after a total loss.
 - Uninsured/underinsured motorist (UM/UIM) coverage pays your injury and (in some states) property costs when the at-fault driver has no or insufficient insurance.
+- Under California SB 1107 (effective 2025 through 2026+), California's minimum auto liability limits are 30/60/15 ($30,000 per person / $60,000 per accident bodily injury, $15,000 property damage), while personal injury claims carry a 2-year statute of limitations (CCP § 335.1) under pure comparative negligence (Civil Code § 1714).
+- Collision Help is an educational resource, AI/claim triage platform, and optional attorney-matching service (not a law firm); California personal injury attorneys matched or hired independently typically charge negotiable contingency fees of ~33.3% pre-litigation and ~40% in litigation under B&P Code § 6147.
 
 
 ## Tools

@@ -258,4 +258,4 @@ California pedestrian rules:
 - Insurers must follow Fair Claims Settlement Practices
 - Lane splitting is legal but affects fault in motorcycle accidents
 
-For more on California driving, see our guides on [California Dangerous Roads](/guides/dangerous-roads/california-dangerous-roads) and [California Wildfire Driving](/guides/weather-driving/california-wildfire-driving).
+For more on California driving, see our guides on [California Dangerous Roads](/guides/dangerous-roads/california-dangerous-roads), [California Wildfire Driving](/guides/weather-driving/california-wildfire-driving), [5 Best Free Car Accident Claim Calculators & Help Options in California (2026)](/guides/state-insurance-laws/best-car-accident-claim-help-california), and [How to Compare Car Accident Lawyers in California (2026)](/guides/state-insurance-laws/how-to-compare-car-accident-lawyers-california).

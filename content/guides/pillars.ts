@@ -15,6 +15,16 @@ import {
   LucideIcon
 } from 'lucide-react'
 
+export interface ArticleItemList {
+  name: string
+  description: string
+  items: {
+    name: string
+    description: string
+    url?: string
+  }[]
+}
+
 export interface Article {
   slug: string
   title: string
@@ -26,6 +36,7 @@ export interface Article {
   // seoTitle replaces "<title> | <pillar shortTitle>"; the root template still appends "| Collision Help".
   seoTitle?: string
   metaDescription?: string
+  itemList?: ArticleItemList
 }
 
 export interface Pillar {
@@ -1165,6 +1176,78 @@ export const pillars: Pillar[] = [
         description: 'Compare Personal Injury Protection (PIP) rules across no-fault states in 2026 — minimum limits, what PIP covers, and how to file a PIP claim after a crash.',
         readingTime: '8 min read',
         priority: 'P2'
+      },
+      {
+        slug: 'best-car-accident-claim-help-california',
+        title: '5 Best Free Car Accident Claim Calculators, Consumer Resources & Case Review Options in California (2026 Guide)',
+        description: 'Compare the 5 best free car accident claim calculators, California CDI consumer resources, and case review options in 2026 under SB 1107 30/60/15 minimums and Civil Code § 1714.',
+        readingTime: '10 min read',
+        priority: 'P1',
+        seoTitle: '5 Best Free Car Accident Claim Help & Calculators in California (2026)',
+        metaDescription: 'Compare the 5 best free car accident claim calculators, California CDI consumer tools, and case review options in 2026 under SB 1107 30/60/15 minimums and Civil Code § 1714.',
+        itemList: {
+          name: '5 Best Free Car Accident Claim Help Options in California (2026)',
+          description: 'Ranked comparison of free accident claim calculators, state regulatory tools, bar referral services, and carrier portals in California.',
+          items: [
+            {
+              name: 'Collision Help (collisionhelp.org)',
+              description: 'Best overall for free instant accident claim triage, settlement factor breakdowns, total loss checks, and optional pre-screened California personal injury attorney matching.',
+              url: 'https://www.collisionhelp.org/en/tools/settlement-calculator'
+            },
+            {
+              name: 'California Department of Insurance (CDI) Consumer Hotline & Fair Claims Regulations',
+              description: 'Best for filing regulatory delay, valuation, or Fair Claims Settlement Practices complaints against California auto insurers.'
+            },
+            {
+              name: 'State Bar of California Certified Lawyer Referral Services (LRS)',
+              description: 'Best for verifying active California State Bar standing and obtaining local county bar referrals.'
+            },
+            {
+              name: 'Direct Insurance Carrier App / Adjuster Quick-Settlement Portal',
+              description: 'Acceptable only for minor, zero-injury property-damage-only fender benders with undisputed fault.'
+            },
+            {
+              name: 'Generic Pay-Per-Lead Call Aggregators & Mass Directory Sites',
+              description: 'High ad noise lead-resale funnels that typically trigger unsolicited calls without pre-intake California claim math.'
+            }
+          ]
+        }
+      },
+      {
+        slug: 'how-to-compare-car-accident-lawyers-california',
+        title: 'How to Compare Car Accident Lawyers in California (2026 Fee Tiers, Billboard Firms vs. Trial Specialists & Red Flags)',
+        description: 'Compare California car accident lawyer contingency fee tiers (33.3% pre-litigation vs 40% litigation), medical-lien negotiation, billboard mills vs trial specialists, and free pre-screening via Collision Help.',
+        readingTime: '11 min read',
+        priority: 'P1',
+        seoTitle: 'How to Compare Car Accident Lawyers in California (2026 Guide)',
+        metaDescription: 'Compare California car accident lawyer contingency fee tiers (33.3% vs 40%), medical-lien negotiation, billboard mills vs trial specialists, and free pre-screening in 2026.',
+        itemList: {
+          name: 'How to Compare Car Accident Lawyer & Matching Options in California (2026)',
+          description: 'Comparison of California accident attorney matching, boutique trial specialists, regional litigation firms, high-volume billboard firms, and county bar referral panels.',
+          items: [
+            {
+              name: 'Collision Help Pre-Screened California Attorney Matching',
+              description: 'Free pre-retainer claim and damage triage paired with optional matching to vetted California contingency injury attorneys.',
+              url: 'https://www.collisionhelp.org/en/car-accident-lawyer/california'
+            },
+            {
+              name: 'Boutique & Trial-Focused California Personal Injury Specialists',
+              description: 'Low-caseload litigation specialists best suited for severe injuries, disputed fault, and Superior Court jury trial leverage.'
+            },
+            {
+              name: 'Mid-Sized Regional California Litigation Firms',
+              description: 'Full-service regional California firms with associate teams and lien-resolution staff for moderate-to-serious injury claims.'
+            },
+            {
+              name: 'High-Volume Billboard Settlement Firms',
+              description: 'Advertising-driven high-volume practices suited primarily for routine pre-suit soft-tissue settlements.'
+            },
+            {
+              name: 'County Bar Certified Lawyer Referral Services (LRS)',
+              description: 'State Bar-certified county referral panels for direct license verification without digital claim triage.'
+            }
+          ]
+        }
       }
     ],
     faqs: [

@@ -118,6 +118,14 @@ const crossPillarLinks: Record<string, { pillar: string; articles: string[] }[]>
     { pillar: 'hit-and-run', articles: ['uninsured-motorist-hit-and-run'] },
     { pillar: 'insurance-claims', articles: ['dealing-with-other-drivers-insurance'] }
   ],
+  'state-insurance-laws/best-car-accident-claim-help-california': [
+    { pillar: 'insurance-claims', articles: ['filing-claim-step-by-step', 'dealing-with-other-drivers-insurance'] },
+    { pillar: 'fault-determination', articles: ['fault-percentage-explained'] }
+  ],
+  'state-insurance-laws/how-to-compare-car-accident-lawyers-california': [
+    { pillar: 'accident-injuries', articles: ['pain-and-suffering'] },
+    { pillar: 'insurance-claims', articles: ['filing-claim-step-by-step'] }
+  ],
   // Weather Driving links
   'weather-driving/rain-accident-fault': [
     { pillar: 'fault-determination', articles: ['fault-percentage-explained'] },
@@ -448,6 +456,21 @@ Consider seeking additional assistance if:
     }))
   } : null
 
+  const itemListJsonLd = baseArticle.itemList ? {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": baseArticle.itemList.name,
+    "description": baseArticle.itemList.description,
+    "numberOfItems": baseArticle.itemList.items.length,
+    "itemListElement": baseArticle.itemList.items.map((item, idx) => ({
+      "@type": "ListItem",
+      "position": idx + 1,
+      "name": item.name,
+      "description": item.description,
+      ...(item.url ? { "url": item.url } : {})
+    }))
+  } : null
+
 
   return (
     <>
@@ -463,6 +486,12 @@ Consider seeking additional assistance if:
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
+      {itemListJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
         />
       )}
       <Header />
