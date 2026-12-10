@@ -39,14 +39,18 @@ async function getTagPosts(tagSlug: string, page: number = 0): Promise<{ posts: 
   }
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
   const { slug } = await params
+  const resolvedSearchParams = await searchParams
+  const pageNum = Math.max(1, parseInt(resolvedSearchParams.page || '1', 10) || 1)
   const tagTitle = slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())
+  const pageSuffix = pageNum > 1 ? ` - Page ${pageNum}` : ''
+  const canonicalPath = pageNum > 1 ? `/blog/tag/${slug}?page=${pageNum}` : `/blog/tag/${slug}`
 
   return {
-    title: `${tagTitle} Articles | Collision Help Blog`,
+    title: `${tagTitle} Articles${pageSuffix} | Collision Help Blog`,
     description: `Browse all articles tagged with "${tagTitle}". Expert guidance on car accidents, insurance claims, and vehicle damage.`,
-    alternates: englishCanonical(`/blog/tag/${slug}`),
+    alternates: englishCanonical(canonicalPath),
   }
 }
 
@@ -68,9 +72,9 @@ export default async function TagPage({ params, searchParams }: PageProps) {
         <section className="bg-gradient-to-br from-slate-900 via-slate-800 to-brand-900 text-white pt-24 md:pt-28 pb-12 md:pb-16">
           <div className="container mx-auto px-4">
             <nav className="flex items-center gap-2 text-sm text-slate-400 mb-6">
-              <Link href="/" className="hover:text-white transition-colors">Home</Link>
+              <Link href="/en" className="hover:text-white transition-colors">Home</Link>
               <ChevronRight className="w-4 h-4" />
-              <Link href="/blog" className="hover:text-white transition-colors">Blog</Link>
+              <Link href="/en/blog" className="hover:text-white transition-colors">Blog</Link>
               <ChevronRight className="w-4 h-4" />
               <span className="text-white">Tag: {tagTitle}</span>
             </nav>
@@ -102,7 +106,7 @@ export default async function TagPage({ params, searchParams }: PageProps) {
                 <h2 className="text-2xl font-bold text-slate-700 mb-2">No Articles Found</h2>
                 <p className="text-slate-500 mb-6">No articles with this tag yet.</p>
                 <Link
-                  href="/blog"
+                  href="/en/blog"
                   className="inline-flex items-center gap-2 text-brand-600 hover:text-brand-700 font-medium"
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -117,7 +121,7 @@ export default async function TagPage({ params, searchParams }: PageProps) {
                       key={post.id}
                       className="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow group"
                     >
-                      <Link href={`/blog/${post.slug}`}>
+                      <Link href={`/en/blog/${post.slug}`}>
                         {post.image ? (
                           <div className="relative h-48 overflow-hidden">
                             <Image
@@ -178,7 +182,7 @@ export default async function TagPage({ params, searchParams }: PageProps) {
                   <div className="flex items-center justify-center gap-2 mt-12">
                     {displayPage > 1 && (
                       <Link
-                        href={displayPage === 2 ? `/blog/tag/${slug}` : `/blog/tag/${slug}?page=${displayPage - 1}`}
+                        href={displayPage === 2 ? `/en/blog/tag/${slug}` : `/en/blog/tag/${slug}?page=${displayPage - 1}`}
                         className="inline-flex items-center gap-1 px-4 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors"
                       >
                         <ChevronLeft className="w-4 h-4" />
@@ -202,7 +206,7 @@ export default async function TagPage({ params, searchParams }: PageProps) {
                         return (
                           <Link
                             key={pageNum}
-                            href={pageNum === 1 ? `/blog/tag/${slug}` : `/blog/tag/${slug}?page=${pageNum}`}
+                            href={pageNum === 1 ? `/en/blog/tag/${slug}` : `/en/blog/tag/${slug}?page=${pageNum}`}
                             className={`w-10 h-10 flex items-center justify-center rounded-lg text-sm font-medium transition-colors ${
                               pageNum === displayPage
                                 ? 'bg-brand-600 text-white'
@@ -217,7 +221,7 @@ export default async function TagPage({ params, searchParams }: PageProps) {
 
                     {displayPage < totalPages && (
                       <Link
-                        href={`/blog/tag/${slug}?page=${displayPage + 1}`}
+                        href={`/en/blog/tag/${slug}?page=${displayPage + 1}`}
                         className="inline-flex items-center gap-1 px-4 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors"
                       >
                         Next

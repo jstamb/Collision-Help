@@ -142,9 +142,9 @@ export default async function ArticlePage({ params }: PageProps) {
         <section className="bg-gradient-to-br from-slate-900 via-slate-800 to-brand-900 text-white pt-24 md:pt-28 pb-12 md:pb-16">
           <div className="container mx-auto px-4">
             <nav className="flex items-center gap-2 text-sm text-slate-400 mb-6">
-              <Link href="/" className="hover:text-white transition-colors">Home</Link>
+              <Link href="/en" className="hover:text-white transition-colors">Home</Link>
               <ChevronRight className="w-4 h-4" />
-              <Link href="/blog" className="hover:text-white transition-colors">Blog</Link>
+              <Link href="/en/blog" className="hover:text-white transition-colors">Blog</Link>
               <ChevronRight className="w-4 h-4" />
               <span className="text-white line-clamp-1">{article.headline}</span>
             </nav>
@@ -152,7 +152,7 @@ export default async function ArticlePage({ params }: PageProps) {
             <div className="max-w-4xl">
               {article.category && (
                 <Link
-                  href={`/blog/category/${article.category.slug}`}
+                  href={`/en/blog/category/${article.category.slug}`}
                   className="inline-flex items-center gap-1 text-sm font-medium text-brand-300 bg-brand-500/20 border border-brand-400/30 rounded-full px-3 py-1 mb-4 hover:bg-brand-500/30 transition-colors"
                 >
                   <Tag className="w-3 h-3" />
@@ -229,7 +229,7 @@ export default async function ArticlePage({ params }: PageProps) {
                     {article.tags.map((tag: any) => (
                       <Link
                         key={tag.id}
-                        href={`/blog/tag/${tag.slug}`}
+                        href={`/en/blog/tag/${tag.slug}`}
                         className="inline-flex items-center gap-1 text-sm text-slate-600 bg-slate-100 hover:bg-slate-200 px-3 py-1 rounded-full transition-colors"
                       >
                         <Tag className="w-3 h-3" />
@@ -248,7 +248,7 @@ export default async function ArticlePage({ params }: PageProps) {
                     {article.relatedPosts.slice(0, 2).map((related: any) => (
                       <Link
                         key={related.id}
-                        href={`/blog/${related.slug}`}
+                        href={`/en/blog/${related.slug}`}
                         className="group bg-slate-50 rounded-xl p-4 hover:bg-slate-100 transition-colors"
                       >
                         <h4 className="font-semibold text-slate-900 group-hover:text-brand-600 transition-colors line-clamp-2">
@@ -263,7 +263,7 @@ export default async function ArticlePage({ params }: PageProps) {
               {/* Back to Blog */}
               <div className="mt-12 pt-8 border-t border-slate-200">
                 <Link
-                  href="/blog"
+                  href="/en/blog"
                   className="inline-flex items-center gap-2 text-brand-600 hover:text-brand-700 font-medium transition-colors"
                 >
                   <ArrowLeft className="w-4 h-4" />
@@ -285,13 +285,13 @@ export default async function ArticlePage({ params }: PageProps) {
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link
-                href="/ai-damage-analyzer"
+                href="/en/ai-damage-analyzer"
                 className="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-white px-8 py-4 rounded-lg font-semibold transition-colors"
               >
                 Analyze Your Damage
               </Link>
               <Link
-                href="/locations"
+                href="/en/locations"
                 className="inline-flex items-center gap-2 bg-white text-slate-900 hover:bg-slate-100 px-8 py-4 rounded-lg font-semibold transition-colors"
               >
                 Find Local Help

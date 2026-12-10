@@ -26,7 +26,7 @@ export default function Footer() {
     resources: [
       { name: t('footer.resourcesHub'), href: '/resources' },
       { name: t('nav.glossary'), href: '/glossary' },
-      { name: t('footer.blog'), href: '/blog' },
+      { name: t('footer.blog'), href: '/blog', locale: 'en' as const },
     ],
     states: [
       { name: 'California', href: '/locations/california' },
@@ -91,7 +91,11 @@ export default function Footer() {
             <ul className="space-y-3">
               {footerLinks.resources.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="text-sm hover:text-white transition-colors">
+                  <Link
+                    href={link.href}
+                    locale={'locale' in link ? link.locale : undefined}
+                    className="text-sm hover:text-white transition-colors"
+                  >
                     {link.name}
                   </Link>
                 </li>

@@ -33,6 +33,53 @@ const nextConfig = {
   experimental: {
     serverMinification: true,
   },
+  async redirects() {
+    return [
+      // Broken/legacy aftermarket rights blog slugs -> canonical OEM vs Aftermarket Parts guide
+      {
+        source: '/blog/aftermarket-insurers-rights',
+        destination: '/en/guides/repair-rights/oem-vs-aftermarket-parts',
+        permanent: true,
+      },
+      {
+        source: '/:locale(en|es)/blog/aftermarket-insurers-rights',
+        destination: '/:locale/guides/repair-rights/oem-vs-aftermarket-parts',
+        permanent: true,
+      },
+      {
+        source: '/blog/aftermarket-notes-insurers-rights',
+        destination: '/en/guides/repair-rights/oem-vs-aftermarket-parts',
+        permanent: true,
+      },
+      {
+        source: '/:locale(en|es)/blog/aftermarket-notes-insurers-rights',
+        destination: '/:locale/guides/repair-rights/oem-vs-aftermarket-parts',
+        permanent: true,
+      },
+      // Broken owner-lost-dispute guide slug -> Owner-Retained Salvage guide
+      {
+        source: '/guides/total-loss-dispute/owner-lost-dispute',
+        destination: '/en/guides/total-loss-dispute/owner-retained-salvage',
+        permanent: true,
+      },
+      {
+        source: '/:locale(en|es)/guides/total-loss-dispute/owner-lost-dispute',
+        destination: '/:locale/guides/total-loss-dispute/owner-retained-salvage',
+        permanent: true,
+      },
+      // Blog is English-only (SEObot); redirect /es/blog/* directly to /en/blog/*
+      {
+        source: '/es/blog',
+        destination: '/en/blog',
+        permanent: true,
+      },
+      {
+        source: '/es/blog/:path*',
+        destination: '/en/blog/:path*',
+        permanent: true,
+      },
+    ];
+  },
 }
 
 module.exports = withNextIntl(nextConfig);

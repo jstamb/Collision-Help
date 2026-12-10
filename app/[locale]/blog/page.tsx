@@ -16,8 +16,17 @@ const baseMetadata: Metadata = {
   description: 'Expert articles on car accidents, insurance claims, vehicle damage assessment, and legal guidance. Stay informed with the latest tips and advice.',
 }
 
-export async function generateMetadata(): Promise<Metadata> {
-  return { ...baseMetadata, alternates: englishCanonical('/blog') }
+export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
+  const resolvedSearchParams = await searchParams
+  const pageNum = Math.max(1, parseInt(resolvedSearchParams.page || '1', 10) || 1)
+  const pageSuffix = pageNum > 1 ? ` - Page ${pageNum}` : ''
+  const canonicalPath = pageNum > 1 ? `/blog?page=${pageNum}` : '/blog'
+
+  return {
+    ...baseMetadata,
+    title: `Car Accident Blog${pageSuffix}`,
+    alternates: englishCanonical(canonicalPath),
+  }
 }
 
 const POSTS_PER_PAGE = 12
@@ -61,7 +70,7 @@ export default async function BlogPage({ searchParams }: PageProps) {
         <section className="bg-gradient-to-br from-slate-900 via-slate-800 to-brand-900 text-white pt-24 md:pt-28 pb-12 md:pb-16">
           <div className="container mx-auto px-4">
             <nav className="flex items-center gap-2 text-sm text-slate-400 mb-6">
-              <Link href="/" className="hover:text-white transition-colors">Home</Link>
+              <Link href="/en" className="hover:text-white transition-colors">Home</Link>
               <ChevronRight className="w-4 h-4" />
               <span className="text-white">Blog</span>
             </nav>
@@ -101,7 +110,7 @@ export default async function BlogPage({ searchParams }: PageProps) {
                       key={post.id}
                       className="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow group"
                     >
-                      <Link href={`/blog/${post.slug}`}>
+                      <Link href={`/en/blog/${post.slug}`}>
                         {post.image ? (
                           <div className="relative h-48 overflow-hidden">
                             <Image
@@ -162,7 +171,7 @@ export default async function BlogPage({ searchParams }: PageProps) {
                   <div className="flex items-center justify-center gap-2 mt-12">
                     {displayPage > 1 && (
                       <Link
-                        href={displayPage === 2 ? '/blog' : `/blog?page=${displayPage - 1}`}
+                        href={displayPage === 2 ? '/en/blog' : `/en/blog?page=${displayPage - 1}`}
                         className="inline-flex items-center gap-1 px-4 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors"
                       >
                         <ChevronLeft className="w-4 h-4" />
@@ -186,7 +195,7 @@ export default async function BlogPage({ searchParams }: PageProps) {
                         return (
                           <Link
                             key={pageNum}
-                            href={pageNum === 1 ? '/blog' : `/blog?page=${pageNum}`}
+                            href={pageNum === 1 ? '/en/blog' : `/en/blog?page=${pageNum}`}
                             className={`w-10 h-10 flex items-center justify-center rounded-lg text-sm font-medium transition-colors ${
                               pageNum === displayPage
                                 ? 'bg-brand-600 text-white'
@@ -201,7 +210,7 @@ export default async function BlogPage({ searchParams }: PageProps) {
 
                     {displayPage < totalPages && (
                       <Link
-                        href={`/blog?page=${displayPage + 1}`}
+                        href={`/en/blog?page=${displayPage + 1}`}
                         className="inline-flex items-center gap-1 px-4 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors"
                       >
                         Next
