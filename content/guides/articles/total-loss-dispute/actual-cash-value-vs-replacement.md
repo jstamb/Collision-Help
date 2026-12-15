@@ -212,7 +212,7 @@ Before a loss occurs:
 
 ### "My loan will be paid off"
 
-**Not necessarily.** ACV may be less than your loan balance (that's what GAP insurance is for).
+**Not necessarily.** ACV may be less than your loan balance (that's what [GAP insurance](/en/guides/total-loss-dispute/gap-insurance-explained) is for).
 
 ### "Newer cars don't depreciate much"
 

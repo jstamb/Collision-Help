@@ -201,7 +201,7 @@ Leasing companies may have different total loss thresholds written into your lea
 
 ### Financed Vehicles
 
-Lenders don't set thresholds, but if your car is totaled and you owe more than ACV, you'll need GAP insurance to cover the difference.
+Lenders don't set thresholds, but if your car is totaled and you owe more than ACV, you'll need [GAP insurance](/en/guides/total-loss-dispute/gap-insurance-explained) to cover the difference.
 
 ### Classic and Collector Cars
 
