@@ -156,10 +156,10 @@ export const states: StateData[] = [
       propertyDamage: "3 years"
     },
     minimumCoverage: {
-      bodilyInjuryPerPerson: 15000,
-      bodilyInjuryPerAccident: 30000,
-      propertyDamage: 5000,
-      formatted: "15/30/5"
+      bodilyInjuryPerPerson: 30000,
+      bodilyInjuryPerAccident: 60000,
+      propertyDamage: 15000,
+      formatted: "30/60/15"
     },
     pipRequired: false,
     uninsuredMotoristRequired: false,
@@ -169,7 +169,7 @@ export const states: StateData[] = [
     metaDescription: "California car accident help. Pure comparative negligence means you can recover damages even if 99% at fault. Strong consumer protection laws.",
     uniqueConsiderations: [
       "Pure comparative negligence - can recover even if 99% at fault",
-      "Very low minimum coverage requirements (15/30/5)",
+      "Minimum liability rose to 30/60/15 on January 1, 2025 — still often too low",
       "Lane splitting for motorcycles is legal",
       "High traffic density in metro areas leads to frequent accidents",
       "Strong consumer protection laws for repairs"

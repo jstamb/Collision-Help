@@ -1035,6 +1035,11 @@
             "title": "¿Qué es el Valor Disminuido?",
             "description": "Reclamando compensación por el valor de reventa reducido de tu auto.",
             "readingTime": "7 min de lectura"
+          },
+          "collisionVsComprehensive": {
+            "title": "Colisión vs. cobertura amplia: qué paga cada una",
+            "description": "La colisión paga choques y objetos. La cobertura amplia paga robo, clima, vandalismo y golpes de animales.",
+            "readingTime": "8 min de lectura"
           }
         },
         "faqs": {
@@ -1718,6 +1723,11 @@
             "title": "Cómo Comparar Abogados de Accidentes de Auto en California (Honorarios 2026, Firmas de Vallas vs. Especialistas de Juicio y Señales de Alerta)",
             "description": "Compara honorarios de contingencia en California (33.3% antes de demanda vs. 40% en litigio), negociación de gravámenes médicos y evaluación gratuita en Collision Help.",
             "readingTime": "11 min de lectura"
+          },
+          "nebraskaCarAccidentLaws": {
+            "title": "Leyes de accidentes de auto en Nebraska",
+            "description": "Nebraska es un estado de culpa con una barra del 50%, mínimos de 25/50/25, cobertura UM/UIM obligatoria y un plazo de cuatro años.",
+            "readingTime": "9 min de lectura"
           }
         },
         "faqs": {

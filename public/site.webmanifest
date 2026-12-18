@@ -2,7 +2,7 @@
   "name": "Collision Help",
   "short_name": "Collision Help",
   "description": "Expert guidance for car accident victims navigating insurance claims",
-  "start_url": "/",
+  "start_url": "/en",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#2563eb",
