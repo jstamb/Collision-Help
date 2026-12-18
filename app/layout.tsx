@@ -38,6 +38,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Collision Help | Nationwide Accident Help',
     description: 'Free expert guidance for car accident victims. Navigate insurance claims and get the settlement you deserve.',
+    images: ['/og-image.png'],
   },
   robots: {
     index: true,
