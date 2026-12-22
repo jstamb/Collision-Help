@@ -171,7 +171,7 @@ Supplements are additional payments for damage found during repair.
 1. Shop starts tear-down/disassembly
 2. Hidden damage discovered
 3. Shop documents with photos
-4. Shop writes supplement estimate
+4. Shop writes [supplement estimate](/en/blog/understanding-supplemental-repair-estimates)
 5. Submits to insurance
 6. Adjuster reviews (may visit shop)
 7. Additional amount approved

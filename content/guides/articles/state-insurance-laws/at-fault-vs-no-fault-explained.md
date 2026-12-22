@@ -52,7 +52,7 @@ Plus Washington D.C.
 
 ### The Basic Principle
 
-In no-fault states, your own insurance pays for your injuries regardless of who caused the accident. This is called Personal Injury Protection (PIP) coverage.
+In no-fault states, your own insurance pays for your injuries regardless of who caused the accident. This is called [Personal Injury Protection](/en/guides/state-insurance-laws/pip-coverage-by-state) (PIP) coverage.
 
 > [!WARNING] "No-fault" only applies to injury claims, not vehicle damage. Property damage claims still follow fault rules in all states.
 

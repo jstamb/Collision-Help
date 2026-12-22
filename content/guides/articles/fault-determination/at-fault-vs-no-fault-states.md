@@ -43,7 +43,7 @@ In at-fault states:
 In no-fault states:
 - Each driver's own insurance pays for their injuries
 - Doesn't matter who caused the accident (for medical bills)
-- Personal Injury Protection (PIP) coverage is mandatory
+- [Personal Injury Protection](/en/guides/state-insurance-laws/pip-coverage-by-state) (PIP) coverage is mandatory
 - Lawsuits are limited unless injuries meet certain thresholds
 - Property damage claims still follow at-fault rules
 
