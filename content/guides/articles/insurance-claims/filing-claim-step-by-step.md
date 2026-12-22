@@ -291,7 +291,7 @@ Before closing:
 
 - Report accidents promptly and keep your claim number handy
 - Document everything in writing - calls, emails, estimates
-- You can choose your own repair shop in all states
+- You can [choose your own repair shop](/en/guides/repair-rights/choose-your-own-shop) in all states
 - Get written estimates before authorizing repairs
 - Don't sign a release until all damages are fully resolved
 - Know your policy coverage before an accident happens

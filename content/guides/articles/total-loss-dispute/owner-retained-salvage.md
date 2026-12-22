@@ -180,7 +180,7 @@ Getting insurance on a rebuilt title vehicle:
 - **Liability** - Usually available at normal rates
 - **Collision** - Often available but scrutinized
 - **Comprehensive** - May be limited or excluded
-- **Gap insurance** - Rarely available
+- **[Gap insurance](/en/guides/total-loss-dispute/gap-insurance-explained)** - Rarely available
 
 ### Challenges You'll Face
 

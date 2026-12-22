@@ -46,7 +46,7 @@ Plus optional but important:
 ### Pre-2023 Requirements (No-Fault)
 
 If your accident was before the change:
-- **$10,000** PIP (Personal Injury Protection)
+- **$10,000** PIP ([Personal Injury Protection](/en/guides/state-insurance-laws/pip-coverage-by-state))
 - **$10,000** property damage
 - No bodily injury liability required
 
