@@ -29,14 +29,6 @@ const websiteSchema = {
   '@type': 'WebSite',
   name: 'Collision Help',
   url: 'https://www.collisionhelp.org',
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: {
-      '@type': 'EntryPoint',
-      urlTemplate: 'https://www.collisionhelp.org/en/guides?q={search_term_string}',
-    },
-    'query-input': 'required name=search_term_string',
-  },
 }
 
 const baseMetadata: Metadata = {
@@ -131,15 +123,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     "@type": "WebSite",
     "name": "Collision Help",
     "url": "https://www.collisionhelp.org",
-    "description": "Free car accident guidance and insurance claim help",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": "https://www.collisionhelp.org/search?q={search_term_string}"
-      },
-      "query-input": "required name=search_term_string"
-    }
+    "description": "Free car accident guidance and insurance claim help"
   }
 
   return (

@@ -41,21 +41,24 @@ You can challenge fault determination by:
 
 ### Minimum Liability Coverage
 
-California requires these minimums (15/30/5):
-- **$15,000** bodily injury per person
-- **$30,000** bodily injury per accident
-- **$5,000** property damage per accident
+California requires these minimums (30/60/15) as of January 1, 2025:
 
-> [!WARNING] California's minimums are among the lowest in the nation and often inadequate for serious accidents. Most experts recommend at least 100/300/100 coverage.
+- **$30,000** bodily injury per person
+- **$60,000** bodily injury per accident
+- **$15,000** property damage per accident
+
+The [California Department of Insurance](https://www.insurance.ca.gov/01-consumers/105-type/95-guides/01-auto/auto101.cfm) states these limits in its Automobile Insurance guide (Form 101, revised February 5, 2025). The old 15/30/5 limits no longer meet the financial-responsibility law.
+
+> [!WARNING] Even the new 30/60/15 minimums are often too low for a serious crash. Most experts recommend at least 100/300/100 coverage.
 
 ### Recommended Coverage Levels
 
 For adequate protection in California:
 
-| Coverage Type | Minimum | Recommended |
-|---------------|---------|-------------|
-| Bodily Injury | 15/30 | 100/300 or higher |
-| Property Damage | $5,000 | $100,000 |
+| Coverage Type | Minimum Required | Recommended |
+|---------------|------------------|-------------|
+| Bodily Injury | 30/60 | 100/300 or higher |
+| Property Damage | $15,000 | $100,000 |
 | Uninsured Motorist | Optional | 100/300 |
 | Underinsured Motorist | Optional | 100/300 |
 | Medical Payments | Optional | $5,000-$10,000 |
@@ -251,7 +254,7 @@ California pedestrian rules:
 ## Key Takeaways
 
 - California uses pure comparative negligence—recover even if mostly at fault
-- Minimum insurance (15/30/5) is inadequate—carry much higher limits
+- Minimum insurance rose to 30/60/15 on January 1, 2025 — still often inadequate, so carry higher limits
 - 2-year statute of limitations for injury claims, 3 years for property
 - Government claims have strict 6-month deadline
 - About 15% of California drivers are uninsured—carry UM/UIM coverage
