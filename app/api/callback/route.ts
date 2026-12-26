@@ -47,7 +47,10 @@ export async function POST(request: NextRequest) {
 
     if (!emailSent) {
       console.error('Failed to send callback notification email')
-      // Still return success - we have the data, email failure shouldn't block user
+      return NextResponse.json(
+        { success: false, error: "We couldn't confirm your request. Please try again." },
+        { status: 502 }
+      )
     }
 
     // Send confirmation email to user (if they provided an email)

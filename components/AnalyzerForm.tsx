@@ -63,6 +63,7 @@ export default function AnalyzerForm() {
   const [isUploading, setIsUploading] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [success, setSuccess] = useState(false)
+  const [reportSent, setReportSent] = useState(false)
 
   useEffect(() => {
     const stored = localStorage.getItem('analyzer_lead_id')
@@ -184,7 +185,9 @@ export default function AnalyzerForm() {
         body: JSON.stringify(payload)
       })
 
-      if (res.ok) {
+      const receipt = await res.json()
+      if (res.ok && receipt?.success === true) {
+        setReportSent(receipt.userEmailSent === true)
         setSuccess(true)
         localStorage.removeItem('analyzer_lead_id')
       } else {
@@ -198,19 +201,23 @@ export default function AnalyzerForm() {
     }
   }
 
+  if (success && !reportSent) {
+    return (
+      <p role="status" className="p-6 text-slate-800">
+        Our team received your request, but we couldn’t send your report by email. You don’t need to submit again.
+      </p>
+    )
+  }
+
   if (success) {
     return (
       <div className="max-w-xl mx-auto p-8 bg-white rounded-2xl shadow-lg border border-slate-100 text-center">
         <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
           <CheckCircle className="w-8 h-8 text-green-600" />
         </div>
-        <h2 className="text-2xl font-bold text-slate-900 mb-4">Analysis in Progress!</h2>
-        <div className="flex items-center justify-center gap-2 text-brand-600 mb-4">
-          <Sparkles className="w-5 h-5" />
-          <span className="font-medium">AI is analyzing your photos</span>
-        </div>
+        <h2 className="text-2xl font-bold text-slate-900 mb-4">Report Sent</h2>
         <p className="text-slate-600 mb-6">
-          We're generating your personalized damage analysis report. You'll receive it at <strong>{formValues.email}</strong> within the next few minutes.
+          We sent your damage analysis report to <strong>{formValues.email}</strong>.
         </p>
         <div className="bg-slate-50 rounded-lg p-4 text-left text-sm text-slate-600">
           <p className="font-medium text-slate-900 mb-2">What to expect:</p>

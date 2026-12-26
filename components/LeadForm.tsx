@@ -211,7 +211,8 @@ export default function LeadForm({ defaultState }: { defaultState?: string }) {
         body: JSON.stringify(payload)
       })
 
-      if (res.ok) {
+      const receipt = await res.json()
+      if (res.ok && receipt?.success === true) {
         setSuccess(true)
         localStorage.removeItem('mva_lead_id') // Clear session
       } else {
@@ -233,7 +234,7 @@ export default function LeadForm({ defaultState }: { defaultState?: string }) {
         </div>
         <h2 className="text-2xl font-bold text-slate-900 mb-4">Request Received</h2>
         <p className="text-slate-600 mb-8">
-          Thank you, {formValues.name}. We have received your details and photos. An expert will review your case and contact you at {formValues.phone} shortly.
+          Thank you, {formValues.name}. We have received your request. An expert will review your case and contact you at {formValues.phone} shortly.
         </p>
         <Button onClick={() => window.location.reload()}>Return Home</Button>
       </div>

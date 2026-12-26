@@ -763,6 +763,7 @@
     "sendReport": "Enviar Mi Informe",
     "cancel": "Cancelar",
     "formPrivacy": "Al enviar, aceptas recibir tu informe de compensación e información relacionada por correo electrónico. Respetamos tu privacidad y nunca venderemos tu información.",
+    "reportFailed": "Recibimos tu solicitud, pero no pudimos enviarte el informe por correo electrónico. No es necesario que vuelvas a enviarla.",
     "successTitle": "¡Revisa Tu Correo!",
     "successMessage": "Hemos enviado tu informe de compensación personalizado a",
     "successNote": "Por favor revisa tu bandeja de entrada (y carpeta de spam) en los próximos minutos.",

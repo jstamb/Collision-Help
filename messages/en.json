@@ -763,6 +763,7 @@
     "sendReport": "Send My Report",
     "cancel": "Cancel",
     "formPrivacy": "By submitting, you agree to receive your settlement report and related information via email. We respect your privacy and will never sell your information.",
+    "reportFailed": "Our team received your request, but we couldn’t send your report by email. You don’t need to submit again.",
     "successTitle": "Check Your Email!",
     "successMessage": "We've sent your personalized settlement report to",
     "successNote": "Please check your inbox (and spam folder) within the next few minutes.",

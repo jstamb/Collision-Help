@@ -73,7 +73,7 @@ export default function CallbackForm({ isOpen, onClose, state, stateName }: Call
 
       const result = await res.json()
 
-      if (res.ok && result.success) {
+      if (res.ok && result?.success === true && result.callbackId) {
         setSubmitStatus('success')
         reset()
       } else {

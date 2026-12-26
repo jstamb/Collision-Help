@@ -116,6 +116,12 @@ export async function POST(request: NextRequest) {
 
     // 4. Send notification email to admin (always)
     const adminEmailSent = await sendLeadNotificationEmail(leadData, analysis)
+    if (!adminEmailSent) {
+      return NextResponse.json(
+        { success: false, error: "We couldn't confirm your request. Please try again." },
+        { status: 502 }
+      )
+    }
 
     // 5. Send user report email (only for analyzer form submissions)
     let userEmailSent = false

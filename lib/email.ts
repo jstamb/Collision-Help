@@ -447,7 +447,7 @@ export async function sendLeadNotificationEmail(
       html
     })
 
-    if (error) {
+    if (error || typeof data?.id !== 'string' || !data.id.trim()) {
       console.error('Resend error:', error)
       return false
     }
@@ -760,7 +760,7 @@ export async function sendUserAnalysisEmail(
       html
     })
 
-    if (error) {
+    if (error || typeof data?.id !== 'string' || !data.id.trim()) {
       console.error('User email error:', error)
       return false
     }
@@ -992,7 +992,7 @@ export async function sendCallbackNotificationEmail(data: CallbackData): Promise
       html
     })
 
-    if (error) {
+    if (error || typeof emailData?.id !== 'string' || !emailData.id.trim()) {
       console.error('Callback email error:', error)
       return false
     }
@@ -1179,7 +1179,7 @@ export async function sendCallbackConfirmationEmail(data: {
       html
     })
 
-    if (error) {
+    if (error || typeof emailData?.id !== 'string' || !emailData.id.trim()) {
       console.error('Callback confirmation email error:', error)
       return false
     }
@@ -1484,7 +1484,7 @@ export async function sendSettlementCalculatorAdminEmail(
       html
     })
 
-    if (error) {
+    if (error || typeof emailResult?.id !== 'string' || !emailResult.id.trim()) {
       console.error('Settlement admin email error:', error)
       return false
     }
@@ -1771,7 +1771,7 @@ export async function sendSettlementCalculatorUserEmail(
       html
     })
 
-    if (error) {
+    if (error || typeof emailResult?.id !== 'string' || !emailResult.id.trim()) {
       console.error('Settlement user email error:', error)
       return false
     }

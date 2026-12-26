@@ -115,6 +115,12 @@ export async function POST(request: NextRequest) {
 
     // Send admin notification
     const adminEmailSent = await sendSettlementCalculatorAdminEmail(emailData)
+    if (!adminEmailSent) {
+      return NextResponse.json(
+        { success: false, error: "We couldn't confirm your request. Please try again." },
+        { status: 502 }
+      )
+    }
 
     // Send user confirmation with their report
     const userEmailSent = await sendSettlementCalculatorUserEmail(emailData)

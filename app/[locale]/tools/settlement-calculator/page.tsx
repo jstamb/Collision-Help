@@ -101,6 +101,7 @@ export default function SettlementCalculatorPage() {
   // Lead capture form
   const [showLeadForm, setShowLeadForm] = useState(false)
   const [formSubmitting, setFormSubmitting] = useState(false)
+  const [reportSent, setReportSent] = useState(false)
   const [formSubmitted, setFormSubmitted] = useState(false)
   const [formError, setFormError] = useState('')
   const [leadData, setLeadData] = useState({
@@ -193,10 +194,11 @@ export default function SettlementCalculatorPage() {
 
       const data = await response.json()
 
-      if (!response.ok) {
-        throw new Error(data.error || 'Submission failed')
+      if (!response.ok || data?.success !== true || data.adminEmailSent !== true) {
+        throw new Error(data?.error || 'Submission failed')
       }
 
+      setReportSent(data.userEmailSent === true)
       setFormSubmitted(true)
     } catch (error) {
       setFormError(error instanceof Error ? error.message : 'Something went wrong. Please try again.')
@@ -587,7 +589,10 @@ export default function SettlementCalculatorPage() {
                       )}
 
                       {/* Success Message */}
-                      {formSubmitted && (
+                      {formSubmitted && !reportSent && (
+                        <p role="status" className="p-6 text-slate-800">{t('reportFailed')}</p>
+                      )}
+                      {formSubmitted && reportSent && (
                         <div className="bg-green-50 border border-green-200 rounded-xl p-6 text-center">
                           <CheckCircle className="w-12 h-12 text-green-600 mx-auto mb-4" />
                           <h4 className="text-xl font-bold text-green-900 mb-2">
