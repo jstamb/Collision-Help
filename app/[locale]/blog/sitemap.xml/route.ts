@@ -1,5 +1,12 @@
 import { BlogClient } from 'seobot'
 
+function lastmod(value: unknown): string | null {
+  if (!value) return null
+  const date = new Date(String(value))
+  if (Number.isNaN(date.getTime())) return null
+  return date.toISOString()
+}
+
 export async function GET() {
   const apiKey = process.env.SEOBOT_API_KEY
 
@@ -10,10 +17,11 @@ export async function GET() {
   try {
     const client = new BlogClient(apiKey)
 
-    // Fetch all articles (paginate through all pages)
+    // The list index uses createdAt and updatedAt, not publishedAt.
+    // Requiring publishedAt dropped every live post from this sitemap.
     const allArticles: any[] = []
     let page = 0
-    const limit = 100 // Max per page
+    const limit = 100
     let hasMore = true
 
     while (hasMore) {
@@ -27,32 +35,35 @@ export async function GET() {
         page++
       }
 
-      // Safety limit to prevent infinite loops
       if (page > 500) break
     }
 
-    // Build sitemap XML
     const baseUrl = 'https://www.collisionhelp.org'
 
-    const urls = allArticles
-      .filter((article) => article.slug && article.publishedAt)
+    const articleUrls = allArticles
+      .filter((article) => article.slug)
       .map((article) => {
-        const lastmod = article.updatedAt || article.publishedAt
+        const modified = lastmod(article.updatedAt || article.createdAt || article.publishedAt)
+        const lastmodTag = modified ? `\n      <lastmod>${modified}</lastmod>` : ''
         return `
     <url>
-      <loc>${baseUrl}/en/blog/${article.slug}</loc>
-      <lastmod>${new Date(lastmod).toISOString()}</lastmod>
+      <loc>${baseUrl}/en/blog/${article.slug}</loc>${lastmodTag}
       <changefreq>weekly</changefreq>
       <priority>0.7</priority>
     </url>`
       })
       .join('')
 
-    // Add the main blog page
+    const dated = allArticles
+      .map((article) => lastmod(article.updatedAt || article.createdAt || article.publishedAt))
+      .filter((value): value is string => Boolean(value))
+      .sort()
+    const newest = dated.length > 0 ? dated[dated.length - 1] : undefined
+    const blogLastmod = newest ? `\n      <lastmod>${newest}</lastmod>` : ''
+
     const blogPageUrl = `
     <url>
-      <loc>${baseUrl}/en/blog</loc>
-      <lastmod>${new Date().toISOString()}</lastmod>
+      <loc>${baseUrl}/en/blog</loc>${blogLastmod}
       <changefreq>daily</changefreq>
       <priority>0.8</priority>
     </url>`
@@ -60,7 +71,7 @@ export async function GET() {
     const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   ${blogPageUrl}
-  ${urls}
+  ${articleUrls}
 </urlset>`
 
     return new Response(sitemap.trim(), {

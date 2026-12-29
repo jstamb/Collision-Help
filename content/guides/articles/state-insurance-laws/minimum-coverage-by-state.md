@@ -38,7 +38,6 @@ Liability insurance pays:
 
 | State | BI per Person | BI per Accident | Property Damage |
 |-------|---------------|-----------------|-----------------|
-| California | $15,000 | $30,000 | $5,000 |
 | Arizona | $25,000 | $50,000 | $15,000 |
 | Ohio | $25,000 | $50,000 | $25,000 |
 | Indiana | $25,000 | $50,000 | $25,000 |
@@ -60,7 +59,7 @@ Liability insurance pays:
 | Alaska | 50/100/25 |
 | Arizona | 25/50/15 |
 | Arkansas | 25/50/25 |
-| California | 15/30/5 |
+| California | 30/60/15 (as of Jan. 1, 2025) |
 | Colorado | 25/50/15 |
 | Connecticut | 25/50/25 |
 | Delaware | 25/50/10 |
@@ -85,7 +84,7 @@ Liability insurance pays:
 | Nebraska | 25/50/25 |
 | Nevada | 25/50/20 |
 | New Hampshire | 25/50/25 |
-| New Jersey | 15/30/5 |
+| New Jersey | 25/50/25 |
 | New Mexico | 25/50/10 |
 | New York | 25/50/10 |
 | North Carolina | 30/60/25 |
@@ -276,7 +275,7 @@ Minimum car insurance requirements vary by state and typically include liability
 
 ### Which state has the lowest minimum insurance requirements?
 
-California has among the lowest minimum requirements at 15/30/5—just $15,000 per person for bodily injury, $30,000 per accident for all injuries, and only $5,000 for property damage. New Jersey and Pennsylvania also have similarly low minimums. These amounts are generally considered dangerously inadequate given modern medical and vehicle costs.
+California's minimum is 30/60/15 as of January 1, 2025: $30,000 per person for bodily injury, $60,000 per accident, and $15,000 for property damage. Senate Bill 1107 replaced the old 15/30/5 limit. New Jersey's standard minimum is 25/50/25. These amounts are still low next to modern medical and vehicle costs.
 
 ### What does state minimum insurance cover?
 
@@ -294,7 +293,7 @@ Financial experts recommend at least 100/300/100 liability coverage ($100,000 pe
 
 ## Key Takeaways
 
-- State minimums range from 15/30/5 (California) to 50/100/25 (Maine)
+- State minimums differ widely. California is 30/60/15 as of January 1, 2025. Maine is 50/100/25.
 - Minimums are almost always inadequate for serious accidents
 - Recommended coverage: at least 100/300/100 for most drivers
 - UM/UIM coverage is essential even where not required

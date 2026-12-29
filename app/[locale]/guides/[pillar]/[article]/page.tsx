@@ -371,15 +371,18 @@ Consider seeking additional assistance if:
   const crossPillarArticles = getCrossPillarArticles(pillarSlug, articleSlug, pillar, translatedPillars)
 
   // JSON-LD for Article with enhanced SEO properties
-  const currentDate = new Date().toISOString().split('T')[0]
+  const articleKey = `${pillarSlug}/${articleSlug}`
+  const publishedOn = articleKey === 'hit-and-run/uninsured-motorist-hit-and-run' || articleKey === 't-bone-accidents/t-bone-collision-fault'
+    ? '2026-12-29'
+    : '2025-06-01'
   const articleUrl = localeUrl(locale, `/guides/${pillar.slug}/${article.slug}`)
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": article.title,
     "description": article.description,
-    "datePublished": "2025-06-01",
-    "dateModified": currentDate,
+    "datePublished": publishedOn,
+    "dateModified": publishedOn,
     "author": {
       "@type": "Organization",
       "name": "Collision Help",
@@ -392,8 +395,8 @@ Consider seeking additional assistance if:
       "logo": {
         "@type": "ImageObject",
         "url": "https://www.collisionhelp.org/logo.png",
-        "width": 600,
-        "height": 60
+        "width": 512,
+        "height": 512
       }
     },
     "mainEntityOfPage": {
