@@ -88,8 +88,8 @@ export default async function ArticlePage({ params }: PageProps) {
       logo: {
         '@type': 'ImageObject',
         url: 'https://www.collisionhelp.org/logo.png',
-        width: 600,
-        height: 60
+        width: 512,
+        height: 512
       }
     },
     mainEntityOfPage: {

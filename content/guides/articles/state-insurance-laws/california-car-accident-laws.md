@@ -41,12 +41,12 @@ You can challenge fault determination by:
 
 ### Minimum Liability Coverage
 
-California requires these minimums (15/30/5):
-- **$15,000** bodily injury per person
-- **$30,000** bodily injury per accident
-- **$5,000** property damage per accident
+California requires these minimums (30/60/15):
+- **$30,000** bodily injury per person
+- **$60,000** bodily injury per accident
+- **$15,000** property damage per accident
 
-> [!WARNING] California's minimums are among the lowest in the nation and often inadequate for serious accidents. Most experts recommend at least 100/300/100 coverage.
+> [!WARNING] These limits took effect January 1, 2025 under Senate Bill 1107. They replaced 15/30/5. They are still too low for a serious crash. Most experts recommend at least 100/300/100 coverage.
 
 ### Recommended Coverage Levels
 
@@ -64,7 +64,7 @@ For adequate protection in California:
 
 California doesn't require UM/UIM but:
 - Insurers must offer it
-- About 15% of CA drivers are uninsured
+- About 20% of CA drivers are uninsured
 - UM protects when at-fault driver has no insurance
 - UIM protects when their coverage is insufficient
 
@@ -242,7 +242,7 @@ California pedestrian rules:
 |-----------|--------|
 | Annual traffic fatalities | ~4,000 |
 | Annual injuries | ~250,000 |
-| Uninsured driver rate | ~15% |
+| Uninsured driver rate | 20.4% (2023) |
 | Hit-and-run rate | Among highest in US |
 | Most dangerous highways | I-5, I-405, I-10, PCH |
 
@@ -251,10 +251,10 @@ California pedestrian rules:
 ## Key Takeaways
 
 - California uses pure comparative negligence—recover even if mostly at fault
-- Minimum insurance (15/30/5) is inadequate—carry much higher limits
+- Minimum insurance (30/60/15) is still inadequate—carry much higher limits
 - 2-year statute of limitations for injury claims, 3 years for property
 - Government claims have strict 6-month deadline
-- About 15% of California drivers are uninsured—carry UM/UIM coverage
+- About 20.4% of California drivers were uninsured in 2023—carry UM/UIM coverage
 - Insurers must follow Fair Claims Settlement Practices
 - Lane splitting is legal but affects fault in motorcycle accidents
 
