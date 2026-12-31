@@ -1,76 +1,33 @@
 import { BlogClient } from 'seobot'
+import { blogSitemap } from '@/lib/blog'
+import { SITE_URL } from '@/lib/seo'
 
 export async function GET() {
   const apiKey = process.env.SEOBOT_API_KEY
-
   if (!apiKey) {
-    return new Response('SEOBOT_API_KEY not configured', { status: 500 })
+    return new Response('Blog index unavailable', { status: 503, headers: { 'Cache-Control': 'no-store' } })
   }
 
   try {
     const client = new BlogClient(apiKey)
-
-    // Fetch all articles (paginate through all pages)
-    const allArticles: any[] = []
-    let page = 0
-    const limit = 100 // Max per page
-    let hasMore = true
-
-    while (hasMore) {
-      const response = await client.getArticles(page, limit)
-      const articles = response.articles || []
-      allArticles.push(...articles)
-
-      if (articles.length < limit) {
-        hasMore = false
-      } else {
-        page++
-      }
-
-      // Safety limit to prevent infinite loops
-      if (page > 500) break
+    // The installed SDK reads the full published index, then slices locally.
+    // A single call avoids refetching the entire listing for every hundred rows.
+    const { articles, total } = await client.getArticles(0, 49_999)
+    if (articles.length !== total || !articles.length) {
+      throw new Error('Incomplete blog index')
     }
 
-    // Build sitemap XML
-    const baseUrl = 'https://www.collisionhelp.org'
-
-    const urls = allArticles
-      .filter((article) => article.slug && article.publishedAt)
-      .map((article) => {
-        const lastmod = article.updatedAt || article.publishedAt
-        return `
-    <url>
-      <loc>${baseUrl}/en/blog/${article.slug}</loc>
-      <lastmod>${new Date(lastmod).toISOString()}</lastmod>
-      <changefreq>weekly</changefreq>
-      <priority>0.7</priority>
-    </url>`
-      })
-      .join('')
-
-    // Add the main blog page
-    const blogPageUrl = `
-    <url>
-      <loc>${baseUrl}/en/blog</loc>
-      <lastmod>${new Date().toISOString()}</lastmod>
-      <changefreq>daily</changefreq>
-      <priority>0.8</priority>
-    </url>`
-
-    const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  ${blogPageUrl}
-  ${urls}
-</urlset>`
-
-    return new Response(sitemap.trim(), {
+    return new Response(blogSitemap(`${SITE_URL}/en/blog`, articles), {
       headers: {
-        'Content-Type': 'application/xml',
+        'Content-Type': 'application/xml; charset=utf-8',
         'Cache-Control': 'public, max-age=3600, s-maxage=3600'
       }
     })
-  } catch (error) {
-    console.error('Error generating blog sitemap:', error)
-    return new Response('Error generating sitemap', { status: 500 })
+  } catch {
+    // Never log axios request URLs. The provider puts a key in its URLs.
+    console.error('Could not create the public blog sitemap')
+    return new Response('Blog index unavailable', {
+      status: 503, headers: { 'Cache-Control': 'no-store', 'Retry-After': '300' }
+    })
   }
 }

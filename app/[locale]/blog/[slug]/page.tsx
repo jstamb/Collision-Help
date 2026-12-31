@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { BlogClient } from 'seobot'
+import { articleBody } from '@/lib/blog'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import { Calendar, Clock, ChevronRight, Tag, User, ArrowLeft } from 'lucide-react'
@@ -66,6 +67,8 @@ export default async function ArticlePage({ params }: PageProps) {
   if (!article) {
     notFound()
   }
+
+  const body = articleBody(article.headline, article.html ?? '')
 
   // Generate Article schema
   const articleSchema = {
@@ -160,7 +163,7 @@ export default async function ArticlePage({ params }: PageProps) {
                 </Link>
               )}
 
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 leading-tight">
+              <h1 id={body.headingId} className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 leading-tight">
                 {article.headline}
               </h1>
 
@@ -218,7 +221,7 @@ export default async function ArticlePage({ params }: PageProps) {
                   prose-strong:text-slate-900
                   prose-ul:my-4 prose-li:text-slate-700
                   prose-img:rounded-xl prose-img:shadow-md"
-                dangerouslySetInnerHTML={{ __html: article.html }}
+                dangerouslySetInnerHTML={{ __html: body.html }}
               />
 
               {/* Tags */}
