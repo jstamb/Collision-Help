@@ -34,11 +34,13 @@ Liability insurance pays:
 
 ## State-by-State Minimum Requirements
 
-### Lowest Minimum States
+### Lower minimum examples
+
+California left this group on January 1, 2025. Its minimum is now 30/60/15. Confirm every other row before you rely on it.
 
 | State | BI per Person | BI per Accident | Property Damage |
 |-------|---------------|-----------------|-----------------|
-| California | $15,000 | $30,000 | $5,000 |
+| New Jersey | $15,000 | $30,000 | $5,000 |
 | Arizona | $25,000 | $50,000 | $15,000 |
 | Ohio | $25,000 | $50,000 | $25,000 |
 | Indiana | $25,000 | $50,000 | $25,000 |
@@ -60,7 +62,7 @@ Liability insurance pays:
 | Alaska | 50/100/25 |
 | Arizona | 25/50/15 |
 | Arkansas | 25/50/25 |
-| California | 15/30/5 |
+| California | 30/60/15 |
 | Colorado | 25/50/15 |
 | Connecticut | 25/50/25 |
 | Delaware | 25/50/10 |
@@ -276,7 +278,7 @@ Minimum car insurance requirements vary by state and typically include liability
 
 ### Which state has the lowest minimum insurance requirements?
 
-California has among the lowest minimum requirements at 15/30/5—just $15,000 per person for bodily injury, $30,000 per accident for all injuries, and only $5,000 for property damage. New Jersey and Pennsylvania also have similarly low minimums. These amounts are generally considered dangerously inadequate given modern medical and vehicle costs.
+California's minimum rose to 30/60/15 on January 1, 2025. New Jersey and Pennsylvania still list 15/30/5 in this guide. These amounts are generally considered dangerously inadequate given modern medical and vehicle costs.
 
 ### What does state minimum insurance cover?
 
@@ -294,7 +296,7 @@ Financial experts recommend at least 100/300/100 liability coverage ($100,000 pe
 
 ## Key Takeaways
 
-- State minimums range from 15/30/5 (California) to 50/100/25 (Maine)
+- State minimums in this guide range from 15/30/5 (New Jersey, Pennsylvania) to 50/100/25 (Maine). California is 30/60/15 as of January 1, 2025.
 - Minimums are almost always inadequate for serious accidents
 - Recommended coverage: at least 100/300/100 for most drivers
 - UM/UIM coverage is essential even where not required

@@ -8,7 +8,6 @@ const BASE_URL = 'https://www.collisionhelp.org'
 
 interface SitemapUrl {
   loc: string
-  lastmod: string
   changefreq: string
   priority: number
   alternates: { lang: string; href: string }[]
@@ -23,7 +22,6 @@ function generateSitemapXml(urls: SitemapUrl[]): string {
     return `  <url>
     <loc>${url.loc}</loc>
 ${alternateLinks}
-    <lastmod>${url.lastmod}</lastmod>
     <changefreq>${url.changefreq}</changefreq>
     <priority>${url.priority}</priority>
   </url>`
@@ -38,7 +36,8 @@ ${urlEntries}
 }
 
 export async function GET() {
-  const now = new Date().toISOString()
+  // Omit lastmod. A shared request timestamp is not a real modified date, and
+  // Google treats an identical lastmod on every URL as noise.
 
   // Define static paths with their priorities and frequencies
   const staticPaths = [
@@ -130,7 +129,6 @@ export async function GET() {
   const urls: SitemapUrl[] = locales.flatMap((locale) =>
     allPaths.map((pathConfig) => ({
       loc: `${BASE_URL}/${locale}${pathConfig.path}`,
-      lastmod: now,
       changefreq: pathConfig.changefreq,
       priority: pathConfig.priority,
       alternates: [

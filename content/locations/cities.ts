@@ -139,7 +139,7 @@ export const californiaCities: CityData[] = [
       "Hit-and-run rates are exceptionally high - always document the scene thoroughly",
       "LA County has multiple courthouse locations; your case location depends on where the accident occurred",
       "LAPD has specific procedures for obtaining accident reports - allow 10+ days for processing",
-      "Many LA drivers carry only minimum coverage (15/30/5) due to high insurance costs",
+      "Many LA drivers carry only the state minimum (30/60/15 as of 2025) due to high insurance costs",
       "Lane splitting by motorcycles is legal in California - watch for riders between lanes",
       "Uninsured motorist rates are higher than state average"
     ],

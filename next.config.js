@@ -67,6 +67,17 @@ const nextConfig = {
         destination: '/:locale/guides/total-loss-dispute/owner-retained-salvage',
         permanent: true,
       },
+      // Ghost slug seen in Search Console. The live guide is actual-cash-value-vs-replacement.
+      {
+        source: '/guides/total-loss-dispute/actual-cash-value-of-car',
+        destination: '/en/guides/total-loss-dispute/actual-cash-value-vs-replacement',
+        permanent: true,
+      },
+      {
+        source: '/:locale(en|es)/guides/total-loss-dispute/actual-cash-value-of-car',
+        destination: '/:locale/guides/total-loss-dispute/actual-cash-value-vs-replacement',
+        permanent: true,
+      },
       // Blog is English-only (SEObot); redirect /es/blog/* directly to /en/blog/*
       {
         source: '/es/blog',

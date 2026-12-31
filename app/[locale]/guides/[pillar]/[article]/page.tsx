@@ -204,6 +204,14 @@ const crossPillarLinks: Record<string, { pillar: string; articles: string[] }[]>
   'accident-injuries/traumatic-brain-injury': [
     { pillar: 'defective-safety-equipment', articles: ['airbag-didnt-deploy-can-you-sue', 'airbag-failure-lawsuit-settlements'] },
     { pillar: 't-bone-accidents', articles: ['side-impact-injuries'] }
+  ],
+  'insurance-claims/collision-vs-comprehensive': [
+    { pillar: 'insurance-claims', articles: ['filing-claim-step-by-step', 'dealing-with-other-drivers-insurance'] },
+    { pillar: 'total-loss-dispute', articles: ['how-insurance-calculates-total-loss'] }
+  ],
+  'state-insurance-laws/nebraska-car-accident-laws': [
+    { pillar: 'state-insurance-laws', articles: ['comparative-negligence-states', 'uninsured-motorist-laws'] },
+    { pillar: 'fault-determination', articles: ['fault-percentage-explained'] }
   ]
 }
 

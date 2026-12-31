@@ -197,6 +197,15 @@ export const pillars: Pillar[] = [
         description: 'Claiming compensation for your car\'s reduced resale value.',
         readingTime: '7 min read',
         priority: 'P2'
+      },
+      {
+        slug: 'collision-vs-comprehensive',
+        title: 'Collision vs. Comprehensive: What Each Coverage Pays',
+        description: 'Collision pays for crashes and objects. Comprehensive pays for theft, weather, vandalism, and animal hits. Learn which claim to file and when the deductible comes back.',
+        readingTime: '8 min read',
+        priority: 'P1',
+        seoTitle: 'Collision vs Comprehensive: What Each Coverage Pays',
+        metaDescription: 'Collision pays for crashes, objects, and rollovers. Comprehensive pays for theft, hail, flood, vandalism, and deer. See which claim to file and when you get the deductible back.'
       }
     ],
     faqs: [
@@ -1248,6 +1257,15 @@ export const pillars: Pillar[] = [
             }
           ]
         }
+      },
+      {
+        slug: 'nebraska-car-accident-laws',
+        title: 'Nebraska Car Accident Laws',
+        description: 'Nebraska is an at-fault state with a 50% bar, 25/50/25 liability minimums, required UM/UIM coverage, and a four-year lawsuit deadline.',
+        readingTime: '9 min read',
+        priority: 'P2',
+        seoTitle: 'Nebraska Car Accident Laws: 25/50/25 and the 50% Bar',
+        metaDescription: 'Nebraska car accident laws: 25/50/25 liability under § 60-310, a 50% fault bar under § 25-21,185.09, required 25/50 UM/UIM, and a four-year deadline under § 25-207.'
       }
     ],
     faqs: [

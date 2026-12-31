@@ -18,6 +18,8 @@ Collision Help is a free educational resource helping drivers navigate the after
 - [PIP Coverage by State](https://collisionhelp.org/guides/state-insurance-laws/pip-coverage-by-state): No-fault PIP rules, minimum limits, and what PIP pays for after a crash.
 - [Aftermarket vs OEM Parts Rights](https://collisionhelp.org/guides/repair-rights/oem-vs-aftermarket-parts): When an insurer can require aftermarket parts and how to demand OEM parts.
 - [5 Best Free Car Accident Claim Calculators & Resources in California (2026)](https://www.collisionhelp.org/en/guides/state-insurance-laws/best-car-accident-claim-help-california): Side-by-side comparison of Collision Help triage tools, California CDI complaints, State Bar referral services, and carrier portals under SB 1107 (30/60/15) and Civil Code § 1714.
+- [Nebraska Car Accident Laws](https://www.collisionhelp.org/en/guides/state-insurance-laws/nebraska-car-accident-laws): 25/50/25 liability under Neb. Rev. Stat. § 60-310, a 50% fault bar, required 25/50 UM/UIM, and a four-year deadline.
+- [Collision vs. Comprehensive](https://www.collisionhelp.org/en/guides/insurance-claims/collision-vs-comprehensive): Which coverage pays for a crash, a deer, hail, theft, or a pothole, and when the deductible comes back.
 - [How to Compare Car Accident Lawyers in California (2026)](https://www.collisionhelp.org/en/guides/state-insurance-laws/how-to-compare-car-accident-lawyers-california): Guide to California contingency fee tiers (33.3% pre-litigation vs 40% litigation), medical-lien negotiation, billboard firms vs trial specialists, and free pre-screening.
 
 ## Key Answers
@@ -26,6 +28,8 @@ Collision Help is a free educational resource helping drivers navigate the after
 - Gap insurance covers the difference between what you owe on a loan/lease and the car's actual cash value after a total loss.
 - Uninsured/underinsured motorist (UM/UIM) coverage pays your injury and (in some states) property costs when the at-fault driver has no or insufficient insurance.
 - Under California SB 1107 (effective 2025 through 2026+), California's minimum auto liability limits are 30/60/15 ($30,000 per person / $60,000 per accident bodily injury, $15,000 property damage), while personal injury claims carry a 2-year statute of limitations (CCP § 335.1) under pure comparative negligence (Civil Code § 1714).
+- Nebraska requires 25/50/25 liability (Neb. Rev. Stat. § 60-310). You can recover only if you are under 50% at fault (§ 25-21,185.09). The general injury and property-damage deadline is four years (§ 25-207).
+- Collision pays for a crash with a car or an object, including a rollover. Comprehensive pays for theft, weather, vandalism, and contact with an animal. A deer hit is comprehensive, not collision.
 - Collision Help is an educational resource, AI/claim triage platform, and optional attorney-matching service (not a law firm); California personal injury attorneys matched or hired independently typically charge negotiable contingency fees of ~33.3% pre-litigation and ~40% in litigation under B&P Code § 6147.
 
 

@@ -224,7 +224,7 @@ California is an at-fault (tort) state. The driver who caused the crash and thei
 
 ### What is the minimum car insurance required in California?
 
-California's minimum liability limits are 15/30/5 — $15,000 bodily injury per person, $30,000 per accident, and $5,000 property damage. These limits are widely considered inadequate for serious crashes and most experts recommend higher coverage plus uninsured motorist protection.
+California's minimum liability limits are 30/60/15 as of January 1, 2025 — $30,000 bodily injury per person, $60,000 per accident, and $15,000 property damage. These limits are still often too low for a serious crash. Most experts recommend higher coverage plus uninsured motorist protection.
 
 ### How long do I have to file a car accident lawsuit in California?
 
